@@ -258,3 +258,89 @@ Votre configuration est correcte si :
 Nous avons maintenant :
 - Un pare-feu fonctionnel avec trois interfaces (WAN, MGM, VLAN260).  
 - Un VLAN prêt à accueillir les VMs avec DHCP et accès Internet.
+
+## 3. Installation et configuration de Proxmox  
+### 3.1 Introduction à Proxmox  
+
+
+Alors maintenant, on va se pencher sur **l’installation et la configuration de Proxmox**.  
+Cet hyperviseur va nous permettre de **faire la communication entre nos machines virtuelles (VMs)**, mais aussi avec le réseau externe grâce à pfSense.  
+
+En gros, Proxmox va servir de base pour héberger toutes nos VMs et les relier entre elles via des **bridges réseaux**, qui fonctionnent un peu comme des switchs virtuels.
+
+### 3.2 Configuration réseau dans Proxmox  
+
+Un bridge Linux (ex : `vmbr0`) agit comme un **commutateur virtuel**.  
+Lorsqu’on y connecte une interface, c’est comme brancher un câble sur un switch physique.  
+
+#### Dans la configuration du bridge, on peut :  
+1. Relier le système de l’hyperviseur au switch virtuel (automatique si une IP est configurée).  
+2. Activer la reconnaissance des **VLANs** pour gérer plusieurs zones réseau.  
+3. Associer une interface physique (ex : `enp2s0`) afin de connecter le bridge au réseau externe.  
+
+### 3.3 Installation de Proxmox VE  
+
+Depuis n’importe quel ordinateur, ouvrez l’adresse suivante :  
+**https://hyp-01.lab.ephec-ti.be**  
+
+Les identifiants sont identiques à ceux utilisés pour le **jump server**.  
+
+1. Sélectionnez la VM correspondant à votre groupe, par exemple :  
+   - `hyps2601` ou `hyps2602`  
+2. Choisissez **Install Proxmox VE (Graphical)** pour faciliter la configuration.  
+
+### 3.4 Attribution des adresses IP  
+
+Lors de la configuration réseau pendant l’installation :  
+
+- **Adresse IP** : `172.31.80.GID/24` (exemple pour le groupe 26 → `172.31.80.26/24`)  
+- **Passerelle (Gateway)** : `172.31.80.254`  
+- **DNS** : `172.31.80.254`  
+- **FQDN** : `hypsGID01.lab.ephec-ti.be` (exemple : `hyps2601.lab.ephec-ti.be`)  
+
+ **Assurez-vous d’utiliser l’interface reliée au réseau de gestion (stuMgm)**.  
+Vous pouvez vérifier cela via l’onglet **Hardware** de votre VM et la correspondance de la **MAC address**.  
+
+Une fois l’installation terminée, vous pourrez vous connecter à Proxmox via un navigateur à l’adresse :  
+ `https://<votre-IP>:8006`  
+
+### 3.5 Configuration initiale dans l’interface Web  
+
+Connectez-vous à l’interface Web de votre Proxmox nouvellement installé.  
+Allez dans **Datacenter > Node (ex : hyps2601) > Network** pour créer un nouveau **bridge réseau**.  
+
+#### Création du bridge `vmnets`  
+
+1. Cliquez sur **Create > Linux Bridge**.  
+2. Configurez comme suit :  
+   - **Name** : `vmnets`  
+   - **IPv4/CIDR** : *laisser vide*  
+   - **VLAN aware** : coché  
+   - **Bridge ports** : interface connectée à `stuVmNet` (ex : `ens19`)  
+   - **Comment** : `VM Network` 
+3. Cliquez sur **Create**, puis sur **Apply Configuration** pour activer le bridge.  
+<img width="1098" height="637" alt="image" src="https://github.com/user-attachments/assets/0e013cbf-5849-4297-a8ce-020c694f9ca1" />
+
+ 
+### 3.6 Création du stockage ZFS (RAID 1)  
+
+Nous allons maintenant créer un volume **ZFS en miroir (RAID 1)** à partir des deux disques disponibles.  
+
+1. Rendez-vous dans **Disks > ZFS**.  
+2. Cliquez sur **Create : ZFS**.  
+3. Configurez :  
+   - **Name** : `ZFS`  
+   - **RAID Level** : `Mirror`  
+   - **Compression** : `on`  
+   - **Sélectionnez vos deux disques (/dev/vdb et /dev/vdc)**  
+4. Cliquez sur **Create**.  
+<img width="795" height="439" alt="image" src="https://github.com/user-attachments/assets/478fe924-921b-4af2-bf7a-e0cee0f3829b" />
+
+
+### 3.7 Téléchargement d’une image ISO Debian  
+
+1. Sous **Datacenter > Storage > local > ISO Images**, cliquez sur **Download from URL**.  
+2. Renseignez l’URL suivante :    
+```https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso```  
+3. Cliquez sur **Download** et attendez la fin du transfert.  
+<img width="1301" height="102" alt="image" src="https://github.com/user-attachments/assets/16cf16d1-ee92-4e42-b8e9-65ea4d1e5f73" />

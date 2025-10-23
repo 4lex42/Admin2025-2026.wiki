@@ -67,6 +67,7 @@ Dans notre cas (groupe 26) :
 - **Mot de passe :** `Test1234!` (à changer dès la première connexion pour des raisons de sécurité)  
 - **Realm :** `Proxmox VE authentication server`  
 - **Langue :** `English - English` (modifiable selon les préférences)
-<img width="1920" height="911" alt="chrome_qdcSotUdhC" src="https://github.com/user-attachments/assets/dd65e007-b219-46d1-8d1a-65b4545021a8" />  
+<img width="1920" height="911" alt="chrome_qdcSotUdhC" src="https://github.com/user-attachments/assets/d51a1dc6-0b1d-4192-a1a6-860bc8240278" />
+
 Une fois ces informations encodées, nous pouvons cliquer sur **Login** pour accéder à l’environnement.
 

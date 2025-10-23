@@ -101,3 +101,26 @@ Pour ce faire :
 <img width="398" height="205" alt="chrome_dnoHoZ2isJ" src="https://github.com/user-attachments/assets/586cf636-c43c-4e96-8227-e065a031d064" />
 
 4. Cliquez sur **OK** pour enregistrer les changements.
+
+## 2. Installation et configuration de pfSense  
+
+### 2.1 Installation de la VM pfSense
+Avant de commencer l’installation, nous devons tout d’abord repérer notre machine virtuelle **pfSense**, ainsi que les interfaces réseau qui lui sont associées.
+
+### Identification des machines virtuelles
+Depuis l’interface Proxmox, nous pouvons voir nos trois machines virtuelles attribuées à notre groupe :
+
+- **fwns2601** → notre pare-feu pfSense  
+- **hyps2601** et **hyps2602** → nos futurs hyperviseurs Proxmox  
+<img width="1920" height="750" alt="chrome_VrG8gT7vnZ" src="https://github.com/user-attachments/assets/761576cc-f8c9-4601-8c10-ccfd510109e2" />  
+La machine **fwns2601** est celle que nous allons utiliser pour installer pfSense.
+
+### Démarrage de la VM pfSense
+
+Pour lancer la machine, il suffit de :
+1. Sélectionner **fwns2601** dans la colonne de gauche.  
+2. Cliquer sur le bouton **Start** en haut à droite.
+3. Aller dans la colonne Hardware et ensuite trouvez la mac adrress **stuWan**
+<img width="700" height="300" alt="chrome_VrG8gT7vnZ (1)" src="https://github.com/user-attachments/assets/35f72b94-341b-4c44-bc36-24a2ed77245f" />
+
+4. Une fois la machine démarrée, accéder à l’onglet **Console** pour commencer l’installation de pfSense (étape suivante).  

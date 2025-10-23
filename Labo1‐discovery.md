@@ -251,7 +251,7 @@ Votre configuration est correcte si :
 - Vous pouvez joindre votre IP de gestion (`172.31.80.226`) depuis le **jump server**.  
 - Les VMs créées sur Proxmox (connectées au VLAN 260) obtiennent une IP du **DHCP** (`10.26.0.x`).  
 - Vous pouvez **ping www.google.com** depuis ces VMs (test de connectivité Internet).
-<img width="1596" height="500" alt="image" src="https://github.com/user-attachments/assets/f782a29d-e0f7-4721-a834-d23045f8ae66" />  
+<img width="1596" height="400" alt="image" src="https://github.com/user-attachments/assets/f782a29d-e0f7-4721-a834-d23045f8ae66" />  
 
 **Etat Actuel:**
 À ce stade, pfSense est complètement configuré et opérationnel

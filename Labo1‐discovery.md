@@ -29,11 +29,15 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
    - [Installation de pfSense via la console](#22-installation-de-pfsense-via-la-console)
    - [Configuration via l’interface Web pfSense](#23-configuration-via-linterface-web-pfsense)
 
-3. [Installation de Proxmox](#3-installation-de-proxmox)
-   - Installation de la VM Proxmox  
-   - Configuration du bridge et du VLAN  
-   - Mise en place du stockage ZFS  
-   - Téléchargement de l’ISO Debian  
+3. [Installation et configuration de Proxmox](#3-installation-et-configuration-de-proxmox)  
+   - [Introduction à Proxmox](#31-introduction-à-proxmox)  
+   - [Configuration réseau dans Proxmox](#32-configuration-réseau-dans-proxmox)  
+   - [Installation de Proxmox VE](#33-installation-de-proxmox-ve)  
+   - [Attribution des adresses IP](#34-attribution-des-adresses-ip)  
+   - [Configuration initiale dans l’interface Web](#35-configuration-initiale-dans-linterface-web)  
+   - [Création du bridge vmnets](#36-création-du-bridge-vmnets)  
+   - [Création du stockage ZFS (RAID 1)](#37-création-du-stockage-zfs-raid-1)  
+   - [Téléchargement de l’image ISO Debian](#38-téléchargement-de-limage-iso-debian)  
 
 4. [Validation du réseau](#4-validation-du-réseau)
    - Test de communication pfSense ↔ Proxmox  
@@ -344,3 +348,64 @@ Nous allons maintenant créer un volume **ZFS en miroir (RAID 1)** à partir des
 ```https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso```  
 3. Cliquez sur **Download** et attendez la fin du transfert.  
 <img width="1301" height="102" alt="image" src="https://github.com/user-attachments/assets/16cf16d1-ee92-4e42-b8e9-65ea4d1e5f73" />
+
+## 4. Validation du réseau  
+
+Maintenant que Proxmox et pfSense sont installés et configurés, on va vérifier que **tout communique correctement** entre nos machines.  
+L’objectif ici est de tester la connectivité entre **pfSense**, **Proxmox** et le **réseau externe** (Internet).  
+
+---
+
+### 4.1 Test de communication pfSense ↔ Proxmox  
+
+Depuis l’interface de **Proxmox**, on va créer une interface VLAN pour s’assurer que la communication avec pfSense fonctionne.  
+
+1. Ouvrez l’interface Web Proxmox.  
+2. Allez dans **Datacenter > Node (ex : hyps2601) > Network**.  
+3. Cliquez sur **Create > Linux VLAN**.  
+4. Configurez comme suit :  
+   - **Name** : `vmnets.GID0`  
+   - **IPv4/CIDR** : `10.GID.0.253/24`  
+   - **VLAN Tag** : `50`  
+   - **Bridge ports** : `vmnets`  
+   - Laissez le reste par défaut, puis cliquez sur **Create**.  
+5. Cliquez sur **Apply Configuration** pour appliquer les changements.  
+
+💡 *Exemple pour le groupe 26 :*  
+- `Name` → `vmnets.50`  
+- `IPv4/CIDR` → `10.5.0.253/24`  
+
+Une fois créé, vous pouvez tester la communication depuis le **shell de Proxmox** :  
+
+```bash
+ping 10.5.0.254
+```  
+Si vous recevez des réponses, c’est que **Proxmox communique bien avec pfSense.**
+### 4.2 Vérification du VLAN 260
+Pour vérifier que le VLAN est bien configuré :
+
+1. Retournez dans l’onglet **Network** de votre nœud Proxmox.
+
+2. Vérifiez que le VLAN **50** (ou 260 selon la topologie de votre groupe) apparaît bien.
+
+3. Assurez-vous qu’il est bien relié au bridge vmnets.
+
+Depuis le terminal Proxmox, vous pouvez également lister les interfaces réseau :
+
+```
+ip link show
+```
+Cela permet de confirmer que votre interface VLAN (```vmnets.50```) est bien active et reliée au bon bridge.
+
+### 4.3 Test de ping vers Internet
+
+Enfin, on teste la connectivité externe via pfSense :
+
+1. Depuis Proxmox, essayez de ping une adresse externe :
+```
+ping 8.8.8.8
+```
+
+2. Si le ping fonctionne, votre routage via pfSense est opérationnel.
+
+3. Si le ping ne passe pas, vérifiez les règles NAT et firewall dans pfSense (WAN autorisé).

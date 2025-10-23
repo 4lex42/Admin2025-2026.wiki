@@ -49,4 +49,24 @@ Ce travail marque le début de la construction de notre infrastructure réseau c
    - Problèmes rencontrés  
    - Solutions apportées  
 
+## 1. Accès à l’environnement de travail
+
+Avant de commencer la configuration de notre infrastructure, il est nécessaire de récupérer les **informations propres à notre groupe**.  
+D’après le document “Admin-réseaux-3T-groups”, nous faisons partie du **groupe 26**, composé d’**Alex Laroy**, **Aurélien Lannoye** et **Fabian Moné Canadell**.
+
+### Connexion à l’interface Proxmox
+
+Une fois le numéro de groupe connu, nous pouvons accéder à notre environnement virtuel.  
+Pour cela, nous devons nous connecter à l’interface **Proxmox VE** depuis un navigateur web.  
+
+Le lien d’accès est celui indiqué dans la documentation du labo :  
+[https://hyp-01.lab.ephec-ti.be](https://hyp-01.lab.ephec-ti.be)  
+
+Dans notre cas (groupe 26) :
+- **Nom d’utilisateur :** `stu26`  
+- **Mot de passe :** `Test1234!` (à changer dès la première connexion pour des raisons de sécurité)  
+- **Realm :** `Proxmox VE authentication server`  
+- **Langue :** `English - English` (modifiable selon les préférences)
+<img width="1920" height="911" alt="chrome_qdcSotUdhC" src="https://github.com/user-attachments/assets/dd65e007-b219-46d1-8d1a-65b4545021a8" />  
+Une fois ces informations encodées, nous pouvons cliquer sur **Login** pour accéder à l’environnement.
 

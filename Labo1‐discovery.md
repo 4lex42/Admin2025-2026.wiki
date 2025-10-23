@@ -14,10 +14,15 @@ Ce travail marque le début de la construction de notre infrastructure réseau c
 
 ## Étapes principales du labo "Discovery"
 
+### Sommaire
+
+Voici les grandes étapes que nous allons suivre pour réaliser ce laboratoire.  
+Chaque point renvoie à la partie correspondante de la documentation détaillée.
+
 1. [Accès à l’environnement de travail](#1-accès-à-lenvironnement-de-travail)
-   - Connexion au jump server  
-   - Accès à Proxmox  
-   - Identification des machines du groupe
+   - [Connexion à l’interface Proxmox](#connexion-à-linterface-proxmox)
+   - [Tableau de bord Proxmox](#tableau-de-bord-proxmox)
+   - [Modification du mot de passe](#modification-du-mot-de-passe)
 
 2. [Installation et configuration de pfSense](#2-installation-et-configuration-de-pfsense)
    - Installation de la VM pfSense  
@@ -67,7 +72,32 @@ Dans notre cas (groupe 26) :
 - **Mot de passe :** `Test1234!` (à changer dès la première connexion pour des raisons de sécurité)  
 - **Realm :** `Proxmox VE authentication server`  
 - **Langue :** `English - English` (modifiable selon les préférences)
-<img width="1920" height="911" alt="chrome_qdcSotUdhC" src="https://github.com/user-attachments/assets/d51a1dc6-0b1d-4192-a1a6-860bc8240278" />
+<img width="424" height="217" alt="image" src="https://github.com/user-attachments/assets/b5f0b062-4f64-4bd3-8625-356c1388fd85" />  
 
 Une fois ces informations encodées, nous pouvons cliquer sur **Login** pour accéder à l’environnement.
 
+### Tableau de bord Proxmox
+
+Après connexion, nous arrivons sur le tableau de bord Proxmox.  
+C’est depuis cette interface que nous réaliserons toutes les étapes du laboratoire : installation de pfSense, configuration de Proxmox, gestion des VLAN, etc.
+
+<img width="1908" height="700" alt="image" src="https://github.com/user-attachments/assets/445b1d83-6ef3-4817-aa78-01b925943c13" />
+
+### Modification du mot de passe
+
+Une fois connecté à Proxmox, il est **fortement recommandé de modifier le mot de passe par défaut** pour des raisons de sécurité.
+
+Pour ce faire :
+1. Cliquez sur votre **nom d’utilisateur** en haut à droite (dans notre cas : `stu26`).
+  
+<img width="900" height="400" alt="3WBlLli1" src="https://github.com/user-attachments/assets/0c22d093-1727-45ed-8493-2b6b45848000" />
+
+2. Sélectionnez **Password** dans le menu déroulant.  
+3. Une fenêtre s’ouvre :  
+   - **Your Current Password :** entrez le mot de passe actuel (`Test1234!`)  
+   - **New Password :** choisissez un nouveau mot de passe sécurisé  
+   - **Confirm New Password :** confirmez ce mot de passe 
+ 
+<img width="398" height="205" alt="chrome_dnoHoZ2isJ" src="https://github.com/user-attachments/assets/586cf636-c43c-4e96-8227-e065a031d064" />
+
+4. Cliquez sur **OK** pour enregistrer les changements.

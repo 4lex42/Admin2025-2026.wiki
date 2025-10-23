@@ -112,7 +112,7 @@ Depuis l’interface Proxmox, nous pouvons voir nos trois machines virtuelles at
 
 - **fwns2601** → notre pare-feu pfSense  
 - **hyps2601** et **hyps2602** → nos futurs hyperviseurs Proxmox  
-<img width="1920" height="750" alt="chrome_VrG8gT7vnZ" src="https://github.com/user-attachments/assets/761576cc-f8c9-4601-8c10-ccfd510109e2" />  
+<img width="1920" height="600" alt="chrome_VrG8gT7vnZ" src="https://github.com/user-attachments/assets/761576cc-f8c9-4601-8c10-ccfd510109e2" />  
 La machine **fwns2601** est celle que nous allons utiliser pour installer pfSense.
 
 ### Démarrage de la VM pfSense
@@ -122,5 +122,72 @@ Pour lancer la machine, il suffit de :
 2. Cliquer sur le bouton **Start** en haut à droite.
 3. Aller dans la colonne Hardware et ensuite trouvez la mac adrress **stuWan**
 <img width="700" height="300" alt="chrome_VrG8gT7vnZ (1)" src="https://github.com/user-attachments/assets/35f72b94-341b-4c44-bc36-24a2ed77245f" />
+4. Une fois la machine démarrée, accéder à l’onglet **Console** pour commencer l’installation de pfSense (étape suivante). 
 
-4. Une fois la machine démarrée, accéder à l’onglet **Console** pour commencer l’installation de pfSense (étape suivante).  
+**Information utiles :**
+
+Ces adresses MAC permettent de déterminer quelle interface correspond à quel réseau :  
+- `stuWan` → interface reliée à Internet  
+- `stuMgm` → interface de gestion (LAN)  
+- `stuVmNet` → interface utilisée pour les machines virtuelles  
+
+Nous utiliserons ces informations lors de la configuration des interfaces dans pfSense.
+
+### 2.2 Installation de pfSense via la console
+Une fois la machine **fwns2601** démarrée, nous pouvons procéder à l’installation de **pfSense** via la console intégrée de Proxmox.
+
+### Accès à la console
+
+Dans l’interface Proxmox, ouvrez l’onglet **Console** de la machine virtuelle **fwns2601**.  
+C’est depuis cet écran que nous allons suivre le processus d’installation du système pfSense.
+
+<img width="900" height="400" alt="image" src="https://github.com/user-attachments/assets/fb7a477a-0011-46c4-ac84-c808e31236df" />
+### Lancement de l’installation
+
+Depuis l’onglet **Console**, sélectionnez l’option **Install pfSense CE** puis suivez les étapes affichées à l’écran.  
+Lorsqu’on vous demande de sélectionner l’interface reliée à `stuWan`, choisissez la carte réseau correspondante (identifiée précédemment via la MAC address).  
+
+Nous devons ensuite attribuer une **adresse IP statique** à cette interface.
+
+- **Adresse IP statique :** `172.31.90.26/24` (car notre groupe est le **n°26**)  
+- **Passerelle et DNS :** `172.31.90.254`
+
+Une fois ces valeurs entrées, appuyez sur **OK** pour continuer
+
+### Finalisation de l’installation
+
+Continuez à valider les options par défaut jusqu’à l’écran d’installation de **pfSense CE**.  
+Le système s’installe automatiquement sur le disque virtuel, puis **redémarre** une fois le processus terminé.
+
+### Configuration initiale après redémarrage
+
+
+Une fois le redémarrage terminé, pfSense affiche le menu principal de configuration.  
+Nous allons maintenant **assigner les interfaces réseau** manuellement à l’aide du menu CLI.
+
+
+1. Sélectionnez l’option **1) Assign Interfaces**  
+2. Attribuez les interfaces comme suit :
+   - **WAN → vtnet0** (interface reliée à `stuWan`)  
+   - **LAN → vtnet1** (interface reliée à `stuMgm`)  
+   - **OPT1 → vtnet2** (interface reliée à `stuVmNet`)  
+
+<img width="796" height="537" alt="image" src="https://github.com/user-attachments/assets/f5713fa6-49b1-4999-9fa8-66d35effc5a4" />
+
+### Attribution des adresses IP
+
+Nous allons maintenant configurer les adresses IP pour chaque interface.
+
+| Interface | Rôle | Adresse IP | Masque | Passerelle | DNS |
+|------------|------|-------------|---------|-------------|------|
+| **WAN** | Accès Internet | `172.31.90.26` | `/24` | `172.31.90.254` | `172.31.90.254` |
+| **LAN** | Gestion (MGM) | `172.31.80.226` | `/24` | — | — |
+
+<img width="581" height="49" alt="image" src="https://github.com/user-attachments/assets/4ae30231-b1e0-481e-8ae7-dc1eed5f98b8" />
+
+Lors de la configuration :
+- Répondez **n** à la question *"Configure IPv4 via DHCP?"*  
+- Entrez manuellement les adresses ci-dessus.  
+- Ne configurez **aucun DHCP** à cette étape.
+
+<img width="801" height="412" alt="image" src="https://github.com/user-attachments/assets/9f626f66-d76c-454b-b592-f34367c40506" />

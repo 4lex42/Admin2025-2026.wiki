@@ -109,7 +109,7 @@ Depuis l’interface Proxmox, nous pouvons voir nos trois machines virtuelles at
 
 - **fwns2601** → notre pare-feu pfSense  
 - **hyps2601** et **hyps2602** → nos futurs hyperviseurs Proxmox  
-<img width="1920" height="600" alt="chrome_VrG8gT7vnZ" src="https://github.com/user-attachments/assets/761576cc-f8c9-4601-8c10-ccfd510109e2" />  
+<img width="1920" height="550" alt="chrome_VrG8gT7vnZ" src="https://github.com/user-attachments/assets/761576cc-f8c9-4601-8c10-ccfd510109e2" />  
 La machine **fwns2601** est celle que nous allons utiliser pour installer pfSense.
 
 ### Démarrage de la VM pfSense
@@ -243,7 +243,7 @@ Nous activons maintenant un serveur DHCP sur le VLAN pour que les VMs puissent o
    - **Range :** `10.26.0.50` → `10.26.0.100`
 4. Cliquez sur **Save** et **Apply Changes**.
 
-<img width="1163" height="719" alt="image" src="https://github.com/user-attachments/assets/ef8b87f5-4172-45a5-9e80-983f21638042" />
+<img width="1163" height="600" alt="image" src="https://github.com/user-attachments/assets/ef8b87f5-4172-45a5-9e80-983f21638042" />
 
 ### Vérification finale
 
@@ -251,7 +251,7 @@ Votre configuration est correcte si :
 - Vous pouvez joindre votre IP de gestion (`172.31.80.226`) depuis le **jump server**.  
 - Les VMs créées sur Proxmox (connectées au VLAN 260) obtiennent une IP du **DHCP** (`10.26.0.x`).  
 - Vous pouvez **ping www.google.com** depuis ces VMs (test de connectivité Internet).
-<img width="1596" height="680" alt="image" src="https://github.com/user-attachments/assets/f782a29d-e0f7-4721-a834-d23045f8ae66" />  
+<img width="1596" height="550" alt="image" src="https://github.com/user-attachments/assets/f782a29d-e0f7-4721-a834-d23045f8ae66" />  
 
 **Etat Actuel:**
 À ce stade, pfSense est complètement configuré et opérationnel

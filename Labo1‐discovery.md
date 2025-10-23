@@ -25,12 +25,9 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
    - [Modification du mot de passe](#modification-du-mot-de-passe)
 
 2. [Installation et configuration de pfSense](#2-installation-et-configuration-de-pfsense)
-   - Installation de la VM pfSense  
-   - Configuration des interfaces réseau  
-   - Attribution des adresses IP  
-   - Création du VLAN 260  
-   - Activation du DHCP  
-   - Vérification de la connectivité Internet  
+   - [Installation de la VM pfSense](#21-installation-de-la-vm-pfsense)
+   - [Installation de pfSense via la console](#22-installation-de-pfsense-via-la-console)
+   - [Configuration via l’interface Web pfSense](#23-configuration-via-linterface-web-pfsense)
 
 3. [Installation de Proxmox](#3-installation-de-proxmox)
    - Installation de la VM Proxmox  
@@ -81,7 +78,7 @@ Une fois ces informations encodées, nous pouvons cliquer sur **Login** pour acc
 Après connexion, nous arrivons sur le tableau de bord Proxmox.  
 C’est depuis cette interface que nous réaliserons toutes les étapes du laboratoire : installation de pfSense, configuration de Proxmox, gestion des VLAN, etc.
 
-<img width="1908" height="700" alt="image" src="https://github.com/user-attachments/assets/445b1d83-6ef3-4817-aa78-01b925943c13" />
+<img width="1908" height="600" alt="image" src="https://github.com/user-attachments/assets/445b1d83-6ef3-4817-aa78-01b925943c13" />
 
 ### Modification du mot de passe
 
@@ -191,3 +188,73 @@ Lors de la configuration :
 - Ne configurez **aucun DHCP** à cette étape.
 
 <img width="801" height="412" alt="image" src="https://github.com/user-attachments/assets/9f626f66-d76c-454b-b592-f34367c40506" />
+
+### 2.3 Configuration via l’interface Web pfSense
+
+Une fois connecté à l’interface Web de pfSense, nous pouvons configurer les différentes interfaces réseau et créer un VLAN permettant aux machines virtuelles d’accéder à Internet.
+
+
+### Renommage des interfaces
+
+Pour plus de clarté, nous renommons nos interfaces selon leur rôle dans le réseau.
+1. Accédez à **Interfaces > Assignments**.  
+2. Modifiez les noms pour qu’ils correspondent à notre environnement :  
+   - **WAN** → connexion Internet (172.31.90.26)  
+   - **MGM (LAN)** → gestion (172.31.80.226)  
+   - **VMNets (OPT1)** → réseau des VMs  
+3. Cliquez sur **Save** pour enregistrer.
+
+<img width="1002" height="362" alt="image" src="https://github.com/user-attachments/assets/d2937fdf-e728-49f3-902e-f667a71454de" />
+
+### Configuration de l’interface VLAN (OPT2)
+
+1. Cliquez sur l’interface **OPT2** pour la configurer.  
+2. Cochez **Enable Interface**.  
+3. Configurez les champs comme suit :
+   - **Description :** `VLAN260`  
+   - **IPv4 Configuration Type :** `Static IPv4`  
+   - **Adresse IPv4 :** `10.26.0.254/24`
+
+<img width="1122" height="643" alt="image" src="https://github.com/user-attachments/assets/26737db7-49be-4fb5-8afc-59aab35352b5" />  
+4. Appliquez les changements
+
+### Ajout d’une règle Firewall
+
+Pour permettre la communication entre les machines connectées à ce VLAN et Internet, il faut autoriser le trafic sur cette nouvelle interface.
+
+1. Allez dans **Firewall > Rules > OPT2**.  
+2. Cliquez sur **Add**.  
+3. Créez une règle “allow all” :
+   - **Action :** Pass  
+   - **Protocol :** Any  
+   - **Source :** Any  
+   - **Destination :** Any  
+4. Enregistrez et appliquez les changements.
+<img width="1153" height="113" alt="image" src="https://github.com/user-attachments/assets/ce3162a2-a131-42c7-927d-40e76d14bb93" />
+
+
+### Activation du serveur DHCP
+
+Nous activons maintenant un serveur DHCP sur le VLAN pour que les VMs puissent obtenir une adresse IP automatiquement.
+
+1. Allez dans **Services > DHCP Server > OPT2**.  
+2. Cochez **Enable DHCP Server on OPT2 interface**.  
+3. Définissez la plage d’adresses suivante :
+   - **Range :** `10.26.0.50` → `10.26.0.100`
+4. Cliquez sur **Save** et **Apply Changes**.
+
+<img width="1163" height="719" alt="image" src="https://github.com/user-attachments/assets/ef8b87f5-4172-45a5-9e80-983f21638042" />
+
+### Vérification finale
+
+Votre configuration est correcte si :
+- Vous pouvez joindre votre IP de gestion (`172.31.80.226`) depuis le **jump server**.  
+- Les VMs créées sur Proxmox (connectées au VLAN 260) obtiennent une IP du **DHCP** (`10.26.0.x`).  
+- Vous pouvez **ping www.google.com** depuis ces VMs (test de connectivité Internet).
+<img width="1596" height="680" alt="image" src="https://github.com/user-attachments/assets/f782a29d-e0f7-4721-a834-d23045f8ae66" />  
+
+**Etat Actuel:**
+À ce stade, pfSense est complètement configuré et opérationnel
+Nous avons maintenant :
+- Un pare-feu fonctionnel avec trois interfaces (WAN, MGM, VLAN260).  
+- Un VLAN prêt à accueillir les VMs avec DHCP et accès Internet.

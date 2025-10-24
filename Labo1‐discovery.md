@@ -37,23 +37,23 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
    - [Configuration initiale dans l’interface Web](#35-configuration-initiale-dans-linterface-web)  
    - [Création du bridge vmnets](#36-création-du-bridge-vmnets)  
    - [Création du stockage ZFS (RAID 1)](#37-création-du-stockage-zfs-raid-1)  
-   - [Téléchargement de l’image ISO Debian](#38-téléchargement-de-limage-iso-debian)  
+   - [Téléchargement de l’image ISO Debian](#38-téléchargement-de-limage-iso-debian)
 
-4. [Validation du réseau](#4-validation-du-réseau)
-   - [Test de communication pfSense ↔ Proxmox](#39-Test-de-communication-pfSense-↔-Proxmox)
-   - [Vérification du VLAN 260](#40-Vérification-du-VLAN-260)
-   - [Test de ping vers Internet](#41-Test-de-ping-vers-Internet)
+4. [Validation du réseau](#4-validation-du-réseau)  
+   - [Test de communication pfSense ↔ Proxmox](#39-test-de-communication-pfsense--proxmox)  
+   - [Vérification du VLAN 260](#40-vérification-du-vlan-260)  
+   - [Test de ping vers Internet](#41-test-de-ping-vers-internet)
 
-5. [Déploiement d’une machine Debian](#5-déploiement-dune-machine-debian)
-   - [Création de la VM](#41-Création-de-la-VM)  
-   - [Installation de Debian](#42-Installation-de-Debian)
-   - [Configuration du réseau VLAN tag](#43-Configuration-du-réseau-VLAN-tag)
-   - [Test de connexion Internet](#44-Test-de-connexion-Internet)
+5. [Déploiement d’une machine Debian](#5-déploiement-dune-machine-debian)  
+   - [Création de la VM](#42-création-de-la-vm)  
+   - [Installation de Debian](#43-installation-de-debian)  
+   - [Configuration du réseau VLAN tag](#44-configuration-du-réseau-vlan-tag)  
+   - [Test de connexion Internet](#45-test-de-connexion-internet)
 
-6. [Conclusion](#6-conclusion)
-   - [Résultats finaux](#45-Résultats-finaux)
-   - [Problèmes rencontrés](#46-Problèmes-rencontrés)
-   - [Solutions apportées](#47-Solutions-apportées)
+6. [Conclusion](#6-conclusion)  
+   - [Résultats finaux](#46-résultats-finaux)  
+   - [Problèmes rencontrés](#47-problèmes-rencontrés)  
+   - [Solutions apportées](#48-solutions-apportées)
 
 ## 1. Accès à l’environnement de travail
 

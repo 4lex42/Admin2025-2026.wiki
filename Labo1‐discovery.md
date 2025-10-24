@@ -328,7 +328,7 @@ Connectez-vous à l’interface Web de votre Proxmox nouvellement installé.
   
 Allez dans **Datacenter > Node (ex : hyps2601)** et sélectionnez l'onglet **Network** pour créer un nouveau **bridge réseau**.  
 
-#### Création du bridge `vmnets`  
+#### Création du bridge vmnets
 
 1. Cliquez sur **Create > Linux Bridge**.  
 

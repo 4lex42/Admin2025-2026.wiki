@@ -117,6 +117,7 @@ Depuis l’interface Proxmox, nous pouvons voir nos trois machines virtuelles at
 - **fwns2601** → notre pare-feu pfSense  
 - **hyps2601** et **hyps2602** → nos futurs hyperviseurs Proxmox  
 <img width="1920" height="550" alt="chrome_VrG8gT7vnZ" src="https://github.com/user-attachments/assets/761576cc-f8c9-4601-8c10-ccfd510109e2" />  
+
 La machine **fwns2601** est celle que nous allons utiliser pour installer pfSense.
 
 ### Démarrage de la VM pfSense

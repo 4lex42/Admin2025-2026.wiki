@@ -429,7 +429,7 @@ Maintenant que le réseaux est en place, vous pouvez créer votre VM.
 
 - Une **VM Debian** reliée au VLAN 260, capable d’obtenir une adresse IP via le **DHCP de pfSense** et d’accéder à **Internet**.
 
-Nous avons donc validé la communication entre tous les éléments de notre infrastructure :
+Nous avons donc validé la communication entre tous les éléments de notre infrastructure :  
 pfSense <-> Proxmox <-> VM <-> Internet.
 
 Ce laboratoire nous a permis de comprendre le **fonctionnement global d’une infrastructure virtualisée**, ainsi que la **configuration réseau de base** nécessaire pour la suite des projets.

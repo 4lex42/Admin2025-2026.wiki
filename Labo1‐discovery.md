@@ -116,7 +116,7 @@ Depuis l’interface Proxmox, nous pouvons voir nos trois machines virtuelles at
 
 - **fwns2601** → notre pare-feu pfSense  
 - **hyps2601** et **hyps2602** → nos futurs hyperviseurs Proxmox  
-<img width="1920" height="550" alt="chrome_VrG8gT7vnZ" src="https://github.com/user-attachments/assets/761576cc-f8c9-4601-8c10-ccfd510109e2" />  
+<img width="1280" height="500" alt="chrome_VrG8gT7vnZ" src="https://github.com/user-attachments/assets/761576cc-f8c9-4601-8c10-ccfd510109e2" />  
 
 La machine **fwns2601** est celle que nous allons utiliser pour installer pfSense.
 
@@ -214,7 +214,7 @@ Pour plus de clarté, nous renommons nos interfaces selon leur rôle dans le ré
    - **VMNets (OPT1)** → réseau des VMs  
 3. Cliquez sur **Save** pour enregistrer.
 
-<img width="1764" height="855" alt="Capture d'écran 2025-10-24 094940" src="https://github.com/user-attachments/assets/03f9490b-58f3-4379-a413-a08303271c4a" />
+<img width="1280" height="500" alt="Capture d'écran 2025-10-24 094940" src="https://github.com/user-attachments/assets/03f9490b-58f3-4379-a413-a08303271c4a" />
 
 
 ### Configuration de l’interface VLAN (OPT2)

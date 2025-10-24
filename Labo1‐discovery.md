@@ -47,7 +47,7 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
 5. [Déploiement d’une machine Debian](#5-déploiement-dune-machine-debian)
    - [Création de la VM](#41-Création-de-la-VM)  
    - [Installation de Debian](#42-Installation-de-Debian)
-   - [Configuration du réseau (VLAN tag)](#43-Configuration-du-réseau-(VLAN tag))
+   - [Configuration du réseau (VLAN tag)](#43-Configuration-du-réseau-(VLAN tag)-)
    - [Test de connexion Internet](#44-Test-de-connexion-Internet)
 
 6. [Conclusion](#6-conclusion)

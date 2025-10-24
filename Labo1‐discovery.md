@@ -410,34 +410,20 @@ Une fois créé, vous pouvez tester la communication depuis le **shell de Proxmo
 ```bash
 ping 10.26.0.254
 ```  
+<img width="608" height="217" alt="Capture d'écran 2025-10-24 100852" src="https://github.com/user-attachments/assets/2e317333-207a-4aee-973a-453fecac5f72" />
+
 Si vous recevez des réponses, c’est que **Proxmox communique bien avec pfSense.**
-### 4.2 Vérification du VLAN 260
-Pour vérifier que le VLAN est bien configuré :
+### 4.2 Création de la VM
 
-1. Retournez dans l’onglet **Network** de votre nœud Proxmox.
+Maintenant que le réseaux est en place, vous pouvez créer votre VM.
 
-2. Vérifiez que le VLAN **260** (ou GID0 selon la topologie de votre groupe) apparaît bien.
+1. Faites un click droit sur votre hyperviseur et sélectionnez **Create VM**
+<img width="285" height="287" alt="Capture d'écran 2025-10-24 101247" src="https://github.com/user-attachments/assets/bca98d07-8c87-45c8-904d-9b39bf3db106" />
 
-3. Assurez-vous qu’il est bien relié au bridge vmnets.
+2. Laissez la configuration de base de la VM sauf pour:
 
-Depuis le terminal Proxmox, vous pouvez également lister les interfaces réseau :
+ - **OS** : Indiquez l'ISO que vous avez configurez dans le disque local.
+ - **Disks** : **Mettez 8Gb pour ne pas utiliser trop du stockage limité et choisisez **VitrIO Bloc** pour le **BUS/Device**.
+ - **Network** : Désactivez le **FireWall** et configurer la même **VLAN** que celle configuré dans votre **FireWall**
+<img width="706" height="476" alt="Capture d'écran 2025-10-24 101628" src="https://github.com/user-attachments/assets/fe3b5389-819e-4787-b2af-d64203706880" />
 
-```
-ip link show
-```
-
-Cela permet de confirmer que votre interface VLAN (```vmnets.260```) est bien active et reliée au bon bridge.
-
-### 4.3 Test de ping vers Internet
-
-Enfin, on teste la connectivité externe via pfSense :
-
-1. Depuis Proxmox, essayez de ping une adresse externe :
-
-```
-ping 8.8.8.8
-```
-
-2. Si le ping fonctionne, votre routage via pfSense est opérationnel.
-
-3. Si le ping ne passe pas, vérifiez les règles NAT et firewall dans pfSense (WAN autorisé).

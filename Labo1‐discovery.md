@@ -123,6 +123,7 @@ Pour lancer la machine, il suffit de :
 2. Cliquer sur le bouton **Start** en haut à droite.
 3. Aller dans la colonne Hardware et ensuite trouvez la mac adrress **stuWan**
 <img width="700" height="300" alt="chrome_VrG8gT7vnZ (1)" src="https://github.com/user-attachments/assets/35f72b94-341b-4c44-bc36-24a2ed77245f" />
+
 4. Une fois la machine démarrée, accéder à l’onglet **Console** pour commencer l’installation de pfSense (étape suivante). 
 
 **Information utiles :**

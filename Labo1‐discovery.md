@@ -37,7 +37,6 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
    - [Configuration initiale dans l’interface Web](#35-configuration-initiale-dans-linterface-web)  
    - [Création du stockage ZFS ](#36-Création-du-stockage-ZFS) 
    - [Téléchargement d’une image ISO Debian ](#37-Téléchargement-dune-image-ISO-Debian)  
-   - [Téléchargement de l’image ISO Debian](#38-téléchargement-de-limage-iso-debian)
 
 4. [Validation du réseau](#4-validation-du-réseau)  
    - [Test de communication pfSense ↔ Proxmox](#39-test-de-communication-pfsense--proxmox)  

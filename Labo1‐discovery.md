@@ -42,13 +42,9 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
    - [Test de communication pfSense ↔ Proxmox](#41-test-de-communication-pfsense--proxmox)  
    - [Création de la VM](#42-Création-de-la-VM)  
 
-5. [Déploiement d’une machine Debian](#5-déploiement-dune-machine-debian)  
-   - [Création de la VM](#42-création-de-la-vm)  
+5. [Conclusion](#5-conclusion)
+   - [Résultats finaux](#51-résultats-finaux)  
 
-6. [Conclusion](#6-conclusion)  
-   - [Résultats finaux](#46-résultats-finaux)  
-   - [Problèmes rencontrés](#47-problèmes-rencontrés)  
-   - [Solutions apportées](#48-solutions-apportées)
 
 ## 1. Accès à l’environnement de travail
 
@@ -423,3 +419,18 @@ Maintenant que le réseaux est en place, vous pouvez créer votre VM.
 <img width="706" height="476" alt="Capture d'écran 2025-10-24 101628" src="https://github.com/user-attachments/assets/fe3b5389-819e-4787-b2af-d64203706880" />
 
 3. Créez la VM
+
+## 5. Conclusion
+### 5.1 Résultats finaux
+À la fin de ce laboratoire, nous avons réussi à mettre en place une infrastructure virtuelle fonctionnelle comprenant :
+- **pfSense**, correctement installé et configuré comme **pare-feu et routeur** du réseau.
+
+- **Proxmox**, opérationnel avec son bridge réseau et son **stockage ZFS en miroir (RAID 1)**.
+
+- Une **VM Debian** reliée au VLAN 260, capable d’obtenir une adresse IP via le **DHCP de pfSense** et d’accéder à **Internet**.
+
+Nous avons donc validé la communication entre tous les éléments de notre infrastructure :
+pfSense <-> Proxmox <-> VM <-> Internet.
+
+Ce laboratoire nous a permis de comprendre le **fonctionnement global d’une infrastructure virtualisée**, ainsi que la **configuration réseau de base** nécessaire pour la suite des projets.
+Nous sommes maintenant prêts à **déployer et configurer nos prochains services** sur cet environnement.

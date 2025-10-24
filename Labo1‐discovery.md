@@ -1,4 +1,8 @@
 # Labo1-Discovery
+Aurélien Lannoye  
+Fabian Moné Canadell  
+Alex Laroy  
+
 ## Objectif du labo "Discovery"
 
 Dans cette documentation, vous pourrez suivre les étapes que nous avons réalisées pour **découvrir, installer et configurer l’environnement de virtualisation Proxmox VE**, ainsi qu’un **pare-feu pfSense** servant de routeur dans notre infrastructure réseau.

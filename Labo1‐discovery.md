@@ -422,10 +422,32 @@ Maintenant que le réseaux est en place, vous pouvez créer votre VM.
  - **Network** : Désactivez le **FireWall** et configurer la même **VLAN** que celle configuré dans votre **FireWall**
 <img width="706" height="476" alt="Capture d'écran 2025-10-24 101628" src="https://github.com/user-attachments/assets/fe3b5389-819e-4787-b2af-d64203706880" />
 
-3. Créez la VM
+3. Créez la VM.
+
+4. Allumez la VM et configurez-la.
+<img width="1078" height="321" alt="Capture d'écran 2025-10-24 103001" src="https://github.com/user-attachments/assets/c91de58a-5efe-4e2b-ba68-acd5aef21748" />
+
+Indiquer le nom de la VM.
+
+<img width="1081" height="155" alt="Capture d'écran 2025-10-24 103036" src="https://github.com/user-attachments/assets/04dfe778-f0c5-4534-94fe-a151e70e0b60" />
+
+Nommer le domaine de la VM, comme nous avons créer le réseau, on peut choisir le nom de domaine.
+
+<img width="1088" height="161" alt="Capture d'écran 2025-10-24 102750" src="https://github.com/user-attachments/assets/d6f94175-8b47-4358-94a0-8dc364e558fe" />
+
+Indiquez le mot de passe root pour le super administrateur.
+
+<img width="1089" height="116" alt="Capture d'écran 2025-10-24 102900" src="https://github.com/user-attachments/assets/503e0027-4030-4f7c-9746-8cafe15ae614" />
+
+Le nom d'un autre utilisateur que le super administrateur.
+
+<img width="1068" height="205" alt="Capture d'écran 2025-10-24 103106" src="https://github.com/user-attachments/assets/73ccc14f-d909-4334-affc-3f9c3a6f38a1" />
+
+Le mot de passe du nouvel utilisateur.
 
 ## 5. Conclusion
 ### 5.1 Résultats finaux
+
 À la fin de ce laboratoire, nous avons réussi à mettre en place une infrastructure virtuelle fonctionnelle comprenant :
 - **pfSense**, correctement installé et configuré comme **pare-feu et routeur** du réseau.
 

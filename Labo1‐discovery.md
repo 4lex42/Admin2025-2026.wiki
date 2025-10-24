@@ -420,10 +420,11 @@ Maintenant que le réseaux est en place, vous pouvez créer votre VM.
 1. Faites un click droit sur votre hyperviseur et sélectionnez **Create VM**
 <img width="285" height="287" alt="Capture d'écran 2025-10-24 101247" src="https://github.com/user-attachments/assets/bca98d07-8c87-45c8-904d-9b39bf3db106" />
 
-2. Laissez la configuration de base de la VM sauf pour:
+2. Laissez la configuration de base de la VM sauf pour :
 
  - **OS** : Indiquez l'ISO que vous avez configurez dans le disque local.
  - **Disks** : **Mettez 8Gb pour ne pas utiliser trop du stockage limité et choisisez **VitrIO Bloc** pour le **BUS/Device**.
  - **Network** : Désactivez le **FireWall** et configurer la même **VLAN** que celle configuré dans votre **FireWall**
 <img width="706" height="476" alt="Capture d'écran 2025-10-24 101628" src="https://github.com/user-attachments/assets/fe3b5389-819e-4787-b2af-d64203706880" />
 
+3. Créez la VM

@@ -41,19 +41,19 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
 
 4. [Validation du réseau](#4-validation-du-réseau)
    - [Test de communication pfSense ↔ Proxmox](#39-Test-de-communication-pfSense-↔-Proxmox)
-   - Vérification du VLAN 260  
-   - Test de ping vers Internet  
+   - [Vérification du VLAN 260](#40-Vérification-du-VLAN-260)
+   - [Test de ping vers Internet](#41-Test-de-ping-vers-Internet)
 
 5. [Déploiement d’une machine Debian](#5-déploiement-dune-machine-debian)
-   - Création de la VM  
-   - Installation de Debian  
-   - Configuration du réseau (VLAN tag)  
-   - Test de connexion Internet  
+   - [Création de la VM](#41-Création-de-la-VM)  
+   - [Installation de Debian](#42-Installation-de-Debian)
+   - [Configuration du réseau (VLAN tag)](#43-Configuration-du-réseau-(VLAN tag))
+   - [Test de connexion Internet](#44-Test-de-connexion-Internet)
 
 6. [Conclusion](#6-conclusion)
-   - Résultats finaux  
-   - Problèmes rencontrés  
-   - Solutions apportées  
+   - [Résultats finaux](#45-Résultats-finaux)
+   - [Problèmes rencontrés](#46-Problèmes-rencontrés)
+   - [Solutions apportées](#47-Solutions-apportées)
 
 ## 1. Accès à l’environnement de travail
 

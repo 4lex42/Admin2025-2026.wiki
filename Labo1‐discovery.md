@@ -82,7 +82,7 @@ Une fois ces informations encodées, nous pouvons cliquer sur **Login** pour acc
 Après connexion, nous arrivons sur le tableau de bord Proxmox.  
 C’est depuis cette interface que nous réaliserons toutes les étapes du laboratoire : installation de pfSense, configuration de Proxmox, gestion des VLAN, etc.
 
-<img width="1908" height="600" alt="image" src="https://github.com/user-attachments/assets/445b1d83-6ef3-4817-aa78-01b925943c13" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/445b1d83-6ef3-4817-aa78-01b925943c13" />
 
 ### Modification du mot de passe
 

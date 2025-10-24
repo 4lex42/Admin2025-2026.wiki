@@ -35,8 +35,8 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
    - [Installation de Proxmox VE](#33-installation-de-proxmox-ve)  
    - [Attribution des adresses IP](#34-attribution-des-adresses-ip)  
    - [Configuration initiale dans l’interface Web](#35-configuration-initiale-dans-linterface-web)  
-   - [Création du bridge vmnets](#36-Création-du-stockage-ZFS) 
-   - [Création du stockage ZFS (RAID 1)](#37-création-du-stockage-zfs-raid-1)  
+   - [Création du stockage ZFS ](#36-Création-du-stockage-ZFS) 
+   - [Téléchargement d’une image ISO Debian ](#37-Téléchargement-dune-image-ISO-Debian)  
    - [Téléchargement de l’image ISO Debian](#38-téléchargement-de-limage-iso-debian)
 
 4. [Validation du réseau](#4-validation-du-réseau)  

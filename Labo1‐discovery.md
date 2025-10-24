@@ -89,11 +89,13 @@ C’est depuis cette interface que nous réaliserons toutes les étapes du labor
 Une fois connecté à Proxmox, il est **fortement recommandé de modifier le mot de passe par défaut** pour des raisons de sécurité.
 
 Pour ce faire :
+
 1. Cliquez sur votre **nom d’utilisateur** en haut à droite (dans notre cas : `stu26`).
   
 <img width="900" height="400" alt="3WBlLli1" src="https://github.com/user-attachments/assets/0c22d093-1727-45ed-8493-2b6b45848000" />
 
 2. Sélectionnez **Password** dans le menu déroulant.  
+
 3. Une fenêtre s’ouvre :  
    - **Your Current Password :** entrez le mot de passe actuel (`Test1234!`)  
    - **New Password :** choisissez un nouveau mot de passe sécurisé  
@@ -106,6 +108,7 @@ Pour ce faire :
 ## 2. Installation et configuration de pfSense  
 
 ### 2.1 Installation de la VM pfSense
+
 Avant de commencer l’installation, nous devons tout d’abord repérer notre machine virtuelle **pfSense**, ainsi que les interfaces réseau qui lui sont associées.
 
 ### Identification des machines virtuelles

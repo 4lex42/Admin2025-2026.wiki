@@ -219,10 +219,12 @@ Pour plus de clarté, nous renommons nos interfaces selon leur rôle dans le ré
 
 ### Configuration de l’interface VLAN (OPT2)
 
-1. Cliquez sur l’interface **OPT2** pour la configurer.  
-2. Cochez **Enable Interface**.  
-3. Configurez les champs comme suit :
-   - **Description :** `VLAN260`  
+1. Créez une vlan dans l'onglet VLANs
+<img width="1164" height="356" alt="Capture d'écran 2025-10-24 100210" src="https://github.com/user-attachments/assets/47cc271e-180e-4ba7-bce7-2a398cec4af6" />
+
+2. Cliquez sur l’interface **OPT2** pour la configurer.  
+3. Cochez **Enable Interface**.  
+4. Configurez les champs comme suit : 
    - **IPv4 Configuration Type :** `Static IPv4`  
    - **Adresse IPv4 :** `10.26.0.254/24`
 

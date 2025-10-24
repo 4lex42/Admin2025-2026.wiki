@@ -143,6 +143,7 @@ Dans l’interface Proxmox, ouvrez l’onglet **Console** de la machine virtuell
 C’est depuis cet écran que nous allons suivre le processus d’installation du système pfSense.
 
 <img width="900" height="400" alt="image" src="https://github.com/user-attachments/assets/fb7a477a-0011-46c4-ac84-c808e31236df" />
+
 ### Lancement de l’installation
 
 Depuis l’onglet **Console**, sélectionnez l’option **Install pfSense CE** puis suivez les étapes affichées à l’écran.  

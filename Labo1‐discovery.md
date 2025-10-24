@@ -39,9 +39,8 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
    - [Téléchargement d’une image ISO Debian ](#37-Téléchargement-dune-image-ISO-Debian)  
 
 4. [Validation du réseau](#4-validation-du-réseau)  
-   - [Test de communication pfSense ↔ Proxmox](#39-test-de-communication-pfsense--proxmox)  
-   - [Vérification du VLAN 260](#40-vérification-du-vlan-260)  
-   - [Test de ping vers Internet](#41-test-de-ping-vers-internet)
+   - [Test de communication pfSense ↔ Proxmox](#41-test-de-communication-pfsense--proxmox)  
+   - [Création de la VM](#42-Création-de-la-VM)  
 
 5. [Déploiement d’une machine Debian](#5-déploiement-dune-machine-debian)  
    - [Création de la VM](#42-création-de-la-vm)  

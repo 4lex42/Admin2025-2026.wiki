@@ -299,7 +299,7 @@ Depuis n’importe quel ordinateur (dans l'infrastructure de l'ephec à cause de
 Les identifiants sont identiques à ceux utilisés pour le **jump server**.  
 
 1. Sélectionnez la première VM correspondant à votre groupe, par exemple :  
-   - `hyps2601`  
+   `hyps2601`  
 2. Choisissez **Install Proxmox VE (Graphical)** pour faciliter la configuration.  
 
 ### 3.4 Attribution des adresses IP  
@@ -320,7 +320,10 @@ Une fois l’installation terminée, vous pourrez vous connecter à Proxmox, dep
 
 ### 3.5 Configuration initiale dans l’interface Web  
 
-Connectez-vous à l’interface Web de votre Proxmox nouvellement installé.  
+Connectez-vous à l’interface Web de votre Proxmox nouvellement installé.
+
+<img width="1888" height="822" alt="Capture d'écran 2025-10-24 095557" src="https://github.com/user-attachments/assets/2b7f5950-0575-4276-afb3-5c1e51cb9ed4" />
+  
 Allez dans **Datacenter > Node (ex : hyps2601)** et sélectionnez l'onglet **Network** pour créer un nouveau **bridge réseau**.  
 
 #### Création du bridge `vmnets`  

@@ -324,7 +324,7 @@ Une fois l’installation terminée, vous pourrez vous connecter à Proxmox, dep
 
 Connectez-vous à l’interface Web de votre Proxmox nouvellement installé.
 
-<img width="1888" height="822" alt="Capture d'écran 2025-10-24 095557" src="https://github.com/user-attachments/assets/2b7f5950-0575-4276-afb3-5c1e51cb9ed4" />
+<img width="1270" height="500" alt="Capture d'écran 2025-10-24 095557" src="https://github.com/user-attachments/assets/2b7f5950-0575-4276-afb3-5c1e51cb9ed4" />
   
 Allez dans **Datacenter > Node (ex : hyps2601)** et sélectionnez l'onglet **Network** pour créer un nouveau **bridge réseau**.  
 

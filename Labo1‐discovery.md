@@ -40,7 +40,7 @@ Chaque point renvoie à la partie correspondante de la documentation détaillée
    - [Téléchargement de l’image ISO Debian](#38-téléchargement-de-limage-iso-debian)  
 
 4. [Validation du réseau](#4-validation-du-réseau)
-   - [Test de communication pfSense ↔ Proxmox] (#39-Test-de-communication-pfSense-↔-Proxmox)
+   - [Test de communication pfSense ↔ Proxmox](#39-Test-de-communication-pfSense-↔-Proxmox)
    - Vérification du VLAN 260  
    - Test de ping vers Internet  
 

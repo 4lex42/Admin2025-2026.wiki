@@ -347,16 +347,25 @@ Nous allons maintenant créer un volume **ZFS en miroir (RAID 1)** à partir des
    - **RAID Level** : `Mirror`  
    - **Compression** : `on`  
    - **Sélectionnez vos deux disques (/dev/vdb et /dev/vdc)**  
-4. Cliquez sur **Create**.  
+4. Cliquez sur **Create**. 
+
 <img width="795" height="439" alt="image" src="https://github.com/user-attachments/assets/478fe924-921b-4af2-bf7a-e0cee0f3829b" />
+
+Afin d'obtenir ce résutat : 
+
+<img width="796" height="595" alt="Capture d'écran 2025-10-24 094030" src="https://github.com/user-attachments/assets/997eaa48-7e9e-4377-9bc0-d38dd7334978" />
 
 
 ### 3.7 Téléchargement d’une image ISO Debian  
 
 1. Sous **Datacenter > Storage > local > ISO Images**, cliquez sur **Download from URL**.  
+
 2. Renseignez l’URL suivante :    
+
 ```https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso```  
+
 3. Cliquez sur **Download** et attendez la fin du transfert.  
+
 <img width="1301" height="102" alt="image" src="https://github.com/user-attachments/assets/16cf16d1-ee92-4e42-b8e9-65ea4d1e5f73" />
 
 ## 4. Validation du réseau  
@@ -371,7 +380,7 @@ L’objectif ici est de tester la connectivité entre **pfSense**, **Proxmox** e
 Depuis l’interface de **Proxmox**, on va créer une interface VLAN pour s’assurer que la communication avec pfSense fonctionne.  
 
 1. Ouvrez l’interface Web Proxmox.  
-2. Allez dans **Datacenter > Node (ex : hyps2601) > Network**.  
+2. Allez dans **Datacenter > Node (hyps2601) > Network**.  
 3. Cliquez sur **Create > Linux VLAN**.  
 4. Configurez comme suit :  
    - **Name** : `vmnets.GID0`  
@@ -379,16 +388,20 @@ Depuis l’interface de **Proxmox**, on va créer une interface VLAN pour s’as
    - **VLAN Tag** : `50`  
    - **Bridge ports** : `vmnets`  
    - Laissez le reste par défaut, puis cliquez sur **Create**.  
+
+<img width="601" height="350" alt="Capture d'écran 2025-10-24 094653" src="https://github.com/user-attachments/assets/0e00f292-4ebe-4a47-bde1-d1372a5399da" />
+
 5. Cliquez sur **Apply Configuration** pour appliquer les changements.  
 
 💡 *Exemple pour le groupe 26 :*  
-- `Name` → `vmnets.50`  
-- `IPv4/CIDR` → `10.5.0.253/24`  
+- `Name` → `vmnets.260`  
+
+- `IPv4/CIDR` → `10.26.0.253/24`  
 
 Une fois créé, vous pouvez tester la communication depuis le **shell de Proxmox** :  
 
 ```bash
-ping 10.5.0.254
+ping 10.26.0.254
 ```  
 Si vous recevez des réponses, c’est que **Proxmox communique bien avec pfSense.**
 ### 4.2 Vérification du VLAN 260
@@ -396,7 +409,7 @@ Pour vérifier que le VLAN est bien configuré :
 
 1. Retournez dans l’onglet **Network** de votre nœud Proxmox.
 
-2. Vérifiez que le VLAN **50** (ou 260 selon la topologie de votre groupe) apparaît bien.
+2. Vérifiez que le VLAN **260** (ou GID0 selon la topologie de votre groupe) apparaît bien.
 
 3. Assurez-vous qu’il est bien relié au bridge vmnets.
 
@@ -405,13 +418,15 @@ Depuis le terminal Proxmox, vous pouvez également lister les interfaces réseau
 ```
 ip link show
 ```
-Cela permet de confirmer que votre interface VLAN (```vmnets.50```) est bien active et reliée au bon bridge.
+
+Cela permet de confirmer que votre interface VLAN (```vmnets.260```) est bien active et reliée au bon bridge.
 
 ### 4.3 Test de ping vers Internet
 
 Enfin, on teste la connectivité externe via pfSense :
 
 1. Depuis Proxmox, essayez de ping une adresse externe :
+
 ```
 ping 8.8.8.8
 ```

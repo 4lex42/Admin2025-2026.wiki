@@ -214,7 +214,8 @@ Pour plus de clarté, nous renommons nos interfaces selon leur rôle dans le ré
    - **VMNets (OPT1)** → réseau des VMs  
 3. Cliquez sur **Save** pour enregistrer.
 
-<img width="1002" height="362" alt="image" src="https://github.com/user-attachments/assets/d2937fdf-e728-49f3-902e-f667a71454de" />
+<img width="1764" height="855" alt="Capture d'écran 2025-10-24 094940" src="https://github.com/user-attachments/assets/03f9490b-58f3-4379-a413-a08303271c4a" />
+
 
 ### Configuration de l’interface VLAN (OPT2)
 
@@ -240,6 +241,7 @@ Pour permettre la communication entre les machines connectées à ce VLAN et Int
    - **Source :** Any  
    - **Destination :** Any  
 4. Enregistrez et appliquez les changements.
+
 <img width="1153" height="113" alt="image" src="https://github.com/user-attachments/assets/ce3162a2-a131-42c7-927d-40e76d14bb93" />
 
 

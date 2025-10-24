@@ -392,7 +392,7 @@ Depuis l’interface de **Proxmox**, on va créer une interface VLAN pour s’as
 4. Configurez comme suit :  
    - **Name** : `vmnets.GID0`  
    - **IPv4/CIDR** : `10.GID.0.253/24`  
-   - **VLAN Tag** : `50`  
+   - **VLAN Tag** : `260`  
    - **Bridge ports** : `vmnets`  
    - Laissez le reste par défaut, puis cliquez sur **Create**.  
 
@@ -400,7 +400,7 @@ Depuis l’interface de **Proxmox**, on va créer une interface VLAN pour s’as
 
 5. Cliquez sur **Apply Configuration** pour appliquer les changements.  
 
-💡 *Exemple pour le groupe 26 :*  
+ *Exemple pour le groupe 26 :*  
 - `Name` → `vmnets.260`  
 
 - `IPv4/CIDR` → `10.26.0.253/24`  

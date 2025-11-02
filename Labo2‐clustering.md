@@ -172,3 +172,28 @@ Notre SAN est maintenant configuré et partagé entre les deux nœuds du cluster
 On peut le vérifier dans l’interface Proxmox, dans la section **Datacenter → Storage**, où notre volume iSCSI et LVM apparaissent comme **“Shared”**.
 
 Ce stockage commun sera utilisé pour **héberger les disques des machines virtuelles**, ce qui rend possible leur **migration d’un serveur à l’autre sans interruption**.
+
+## 5. Validation
+
+Pour finir, on va vérifier que tout fonctionne correctement sur notre cluster.  
+Le but ici est de s’assurer que :
+- Les VMs peuvent **communiquer entre elles** même après la migration.
+- La **migration de machine virtuelle** fonctionne sans problème grâce au stockage partagé.
+
+### 5.1 Test de communication
+
+On commence par lancer un **ping** entre nos deux machines virtuelles.  
+Si la configuration réseau et le stockage partagé sont bien faits, les pings doivent passer sans perte.
+
+<img width="1264" height="317" alt="image" src="https://github.com/user-attachments/assets/6f932f53-3019-41dd-9709-bd6637e90c29" />
+Ce qui confirme que les deux VMs communiquent parfaitement à travers le cluster.
+
+### 5.2 Test de migration d’une VM
+
+Ensuite, on teste la **migration d’une VM** d’un hyperviseur à l’autre.  
+Pour ça, on fait un clic droit sur la machine → **Migrate**.
+
+- **Target Node :** choisir l’autre serveur (`hyps2601` ou `hyps2602`)  
+- **Target Storage :** sélectionner le **LVM partagé (VMsLVM)**
+
+Une fois la migration terminée, la VM doit apparaître sur le nouvel hyperviseur dans la liste des VMs, tout en restant **accessible et connectée au réseau**.

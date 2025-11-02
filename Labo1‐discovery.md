@@ -8,7 +8,7 @@ Alex Laroy
 Dans cette documentation, vous pourrez suivre les étapes que nous avons réalisées pour **découvrir, installer et configurer l’environnement de virtualisation Proxmox VE**, ainsi qu’un **pare-feu pfSense** servant de routeur dans notre infrastructure réseau.
 
 L’objectif de ce labo était de mettre en place les premières briques de notre réseau virtuel, en reliant correctement le pare-feu, l’hyperviseur et les machines virtuelles.  
-À la fin du projet, nous devions obtenir un environnement fonctionnel où :
+À la fin du labo, nous devions obtenir un environnement fonctionnel où :
 
 - **pfSense** agit comme routeur entre les différents sous-réseaux ;  
 - **Proxmox** héberge les différentes machines virtuelles ;  

@@ -13,11 +13,24 @@ Grâce à ça, les deux serveurs peuvent **partager les mêmes disques et dépla
 Voici les grandes étapes que nous allons suivre pour réaliser ce laboratoire.  
 Chaque point renvoie à la partie correspondante de la documentation détaillée.
 
-1. [Avant de commencer](#1-Avant-de-commencer)
-2. [Mise en place du réseau](#2-Mise-en-place-du-réseau)
-3. [Création du cluster](#3-Création-du-cluster)
-4. [Configuration du SAN](#4-Configuration-du-SAN)
-5. [Validation](#5-Validation)
+1. [Avant de commencer](#1-avant-de-commencer)  
+2. [Mise en place du réseau](#2-mise-en-place-du-réseau)  
+   - [2.1 Tableau récapitulatif des interfaces](#21-tableau-récapitulatif-des-interfaces)  
+   - [2.2 Création des bridges](#22-création-des-bridges)  
+   - [2.3 Vérification](#23-vérification)  
+3. [Création du cluster](#3-création-du-cluster)  
+   - [3.1 Création du cluster sur le premier hyperviseur](#31-création-du-cluster-sur-le-premier-hyperviseur)  
+   - [3.2 Récupération des informations pour rejoindre le cluster](#32-récupération-des-informations-pour-rejoindre-le-cluster)  
+   - [3.3 Rejoindre le cluster depuis le deuxième hyperviseur](#33-rejoindre-le-cluster-depuis-le-deuxième-hyperviseur)  
+   - [3.4 Configuration de la migration des VMs](#34-configuration-de-la-migration-des-vms)  
+   - [3.5 Résultat final](#35-résultat-final)  
+4. [Configuration du SAN](#4-configuration-du-san)  
+   - [4.1 Création du stockage iSCSI](#41-création-du-stockage-iscsi)  
+   - [4.2 Création du LVM sur le stockage iSCSI](#42-création-du-lvm-sur-le-stockage-iscsi)  
+   - [4.3 Résultat final](#43-résultat-final)  
+5. [Validation](#5-validation)  
+   - [5.1 Test de communication](#51-test-de-communication)  
+   - [5.2 Test de migration d’une-vm](#52-test-de-migration-dune-vm)
 
 ## 1. Avant de commencer
 

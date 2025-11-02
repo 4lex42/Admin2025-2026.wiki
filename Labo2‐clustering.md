@@ -166,7 +166,7 @@ Toujours dans **Datacenter → Storage → Add → LVM**, on renseigne :
 <img width="658" height="388" alt="image" src="https://github.com/user-attachments/assets/e701365f-2bc1-4f10-a322-528787b8a890" />  
 
 Grâce à ça, les deux hyperviseurs verront le même espace de stockage pour héberger les VMs.
-### Résultat final
+### 4.3 Résultat final
 
 Notre SAN est maintenant configuré et partagé entre les deux nœuds du cluster.  
 On peut le vérifier dans l’interface Proxmox, dans la section **Datacenter → Storage**, où notre volume iSCSI et LVM apparaissent comme **“Shared”**.

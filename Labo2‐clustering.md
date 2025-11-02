@@ -97,3 +97,78 @@ Pour ça, on va dans :
 
 Une fois le cluster créé, il apparaîtra dans la section **Cluster Information**, comme ceci :
 <img width="1126" height="404" alt="image" src="https://github.com/user-attachments/assets/83c6a17f-26de-4b2d-8cb2-10536bcb565b" />
+
+### 3.2 Récupération des informations pour rejoindre le cluster
+
+Toujours depuis `hyps2601`, on clique sur **Join Information** dans le même menu.  
+Cela nous donne les infos nécessaires pour que le deuxième serveur puisse rejoindre le cluster.
+
+Les infos importantes sont :
+- L’adresse IP du premier hyperviseur (`172.31.80.26`)
+- La **clé d’authentification (Information)** générée automatiquement
+- La **fingerprint**
+- Et le **réseau de cluster** (ici : `10.250.1.26` via `migration`)
+
+### 3.3 Rejoindre le cluster depuis le deuxième hyperviseur
+
+Sur `hyps2602`, on va à l’endroit suivant :  
+**Datacenter → Cluster → Join Cluster**
+
+On colle les informations récupérées juste avant, et on met le mot de passe `root` de `hyps2601`.  
+On choisit bien le **Cluster Network** correspondant à notre réseau de migration (`10.250.1.126`).
+<img width="794" height="295" alt="image" src="https://github.com/user-attachments/assets/4625a0b3-5f75-4885-a8d7-04bff68a2b0c" />
+
+Une fois validé, le nœud `hyps2602` rejoindra le cluster automatiquement.  
+Dans l’interface de `hyps2601`, on voit maintenant les deux serveurs connectés.
+
+### 3.4 Configuration de la migration des VMs
+
+Maintenant qu’on a notre cluster fonctionnel, il faut configurer la **migration réseau** pour que les transferts de VM passent bien par le bridge `migration`.
+
+Pour ça, on va dans :
+**Datacenter → Options → Migration Settings**
+
+Et on choisit :
+- **Migration Network :** `10.250.1.26/24`
+- **Type :** Secure (chiffré)
+
+### 3.5 Résultat final
+
+Notre cluster est maintenant opérationnel :
+- `hyps2601` et `hyps2602` sont bien reliés
+- Le réseau de migration fonctionne
+- Les VMs pourront bientôt être transférées d’un hyperviseur à l’autre sans coupure
+
+## 4. Configuration du SAN
+
+Maintenant que notre cluster est en place, on peut configurer le **stockage partagé (SAN)**.  
+Ce stockage permettra aux deux serveurs Proxmox d’accéder **aux mêmes disques** pour pouvoir **déplacer ou lancer des VMs depuis n’importe quel hyperviseur**.
+
+### 4.1 Création du stockage iSCSI
+
+On commence par créer un **nouvel espace de stockage iSCSI**, qui va pointer vers notre NAS.
+
+Pour ça, on va dans :
+**Datacenter → Storage → Add → iSCSI**
+
+Puis on remplit les champs comme suit :
+
+<img width="622" height="292" alt="image" src="https://github.com/user-attachments/assets/4dabd944-2399-414e-a43f-88db1621c6a2" />  
+Cela permet à nos deux hyperviseurs d’accéder au même volume iSCSI à travers le réseau SAN (`10.250.0.x`).
+
+
+### 4.2 Création du LVM sur le stockage iSCSI
+
+Ensuite, on crée un **LVM** (Logical Volume Manager) qui va utiliser ce disque iSCSI comme support.
+
+Toujours dans **Datacenter → Storage → Add → LVM**, on renseigne :
+
+<img width="658" height="388" alt="image" src="https://github.com/user-attachments/assets/e701365f-2bc1-4f10-a322-528787b8a890" />  
+
+Grâce à ça, les deux hyperviseurs verront le même espace de stockage pour héberger les VMs.
+### Résultat final
+
+Notre SAN est maintenant configuré et partagé entre les deux nœuds du cluster.  
+On peut le vérifier dans l’interface Proxmox, dans la section **Datacenter → Storage**, où notre volume iSCSI et LVM apparaissent comme **“Shared”**.
+
+Ce stockage commun sera utilisé pour **héberger les disques des machines virtuelles**, ce qui rend possible leur **migration d’un serveur à l’autre sans interruption**.

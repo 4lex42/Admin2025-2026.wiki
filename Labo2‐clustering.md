@@ -97,7 +97,7 @@ Le tableau ci-dessous résume leur configuration :
 Voici un aperçu de la configuration finale dans Proxmox (vue depuis `hyps2601`) :
 
 <img width="1364" height="450" alt="image" src="https://github.com/user-attachments/assets/33efbeb3-d6b0-48cd-a20d-2640644a72a2" />
-<img width="1820" height="450" alt="image" src="https://github.com/user-attachments/assets/3678bfb2-98c9-47e0-b1dc-e9ba151e2048" />
+<img width="1820" height="420" alt="image" src="https://github.com/user-attachments/assets/3678bfb2-98c9-47e0-b1dc-e9ba151e2048" />
 
 ### 2.3 Vérification
 
@@ -158,7 +158,7 @@ On choisit bien le **Cluster Network** correspondant à notre réseau de migrati
 Une fois validé, le nœud `hyps2602` rejoindra le cluster automatiquement.  
 Dans l’interface de `hyps2601`, on voit maintenant les deux serveurs connectés.
 
-<img width="1908" height="496" alt="image" src="https://github.com/user-attachments/assets/941843bf-cbb2-4919-b55b-bd8ddd413a71" />
+<img width="1908" height="400" alt="image" src="https://github.com/user-attachments/assets/941843bf-cbb2-4919-b55b-bd8ddd413a71" />
 
 ### 3.4 Configuration de la migration des VMs
 

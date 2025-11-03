@@ -213,7 +213,7 @@ Grâce à ça, les deux hyperviseurs verront le même espace de stockage pour h�
 Notre SAN est maintenant configuré et partagé entre les deux nœuds du cluster.  
 On peut le vérifier dans l’interface Proxmox, dans la section **Datacenter → Storage**, où notre volume iSCSI et LVM apparaissent comme **“Shared”**.
 
-<img width="1919" height="620" alt="image" src="https://github.com/user-attachments/assets/93102ffe-8173-4ab4-9a82-beeb6b5aaa83" />
+<img width="1919" height="500" alt="image" src="https://github.com/user-attachments/assets/93102ffe-8173-4ab4-9a82-beeb6b5aaa83" />
 
 Ce stockage commun sera utilisé pour **héberger les disques des machines virtuelles**, ce qui rend possible leur **migration d’un serveur à l’autre sans interruption**.
 

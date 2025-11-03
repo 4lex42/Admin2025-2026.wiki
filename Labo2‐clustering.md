@@ -149,6 +149,8 @@ On choisit bien le **Cluster Network** correspondant à notre réseau de migrati
 Une fois validé, le nœud `hyps2602` rejoindra le cluster automatiquement.  
 Dans l’interface de `hyps2601`, on voit maintenant les deux serveurs connectés.
 
+<img width="1908" height="496" alt="image" src="https://github.com/user-attachments/assets/941843bf-cbb2-4919-b55b-bd8ddd413a71" />
+
 ### 3.4 Configuration de la migration des VMs
 
 Maintenant qu’on a notre cluster fonctionnel, il faut configurer la **migration réseau** pour que les transferts de VM passent bien par le bridge `migration`.

@@ -135,6 +135,8 @@ Les infos importantes sont :
 
 Nous allons copier ces informations grâce au bouton **Copy Information**.
 
+<img width="1001" height="310" alt="image" src="https://github.com/user-attachments/assets/6aad36f7-e2c3-4e89-b558-19141be260de" />
+
 ### 3.3 Rejoindre le cluster depuis le deuxième hyperviseur
 
 Sur `hyps2602`, on va à l’endroit suivant :  

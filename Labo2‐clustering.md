@@ -217,11 +217,11 @@ Le but ici est de s’assurer que :
 
 ### 5.1 Test de communication
 
-On commence par lancer un **ping** entre nos deux machines virtuelles.  
-Si la configuration réseau et le stockage partagé sont bien faits, les pings doivent passer sans perte.
+On commence par lancer un **ping** entre nos deux machines virtuelles avant la migration des machines.  
 
-<img width="1264" height="317" alt="image" src="https://github.com/user-attachments/assets/6f932f53-3019-41dd-9709-bd6637e90c29" />
-Ce qui confirme que les deux VMs communiquent parfaitement à travers le cluster.
+<img width="582" height="227" alt="Capture d&#39;écran 2025-11-01 141000" src="https://github.com/user-attachments/assets/3dfb7373-3eb0-4f56-ba22-91c033882c74" />
+
+Ce qui confirme que les deux VMs communiquent entre elles.
 
 ### 5.2 Test de migration d’une VM
 
@@ -231,4 +231,16 @@ Pour ça, on fait un clic droit sur la machine → **Migrate**.
 - **Target Node :** choisir l’autre serveur (`hyps2601` ou `hyps2602`)  
 - **Target Storage :** sélectionner le **LVM partagé (VMsLVM)**
 
+<img width="744" height="197" alt="image" src="https://github.com/user-attachments/assets/fa2158d8-3a35-4292-81d1-19070983c496" />
+
+**Attention** : Il faut retirer le **local CD/DVD** avant de pouvoir migrer la VM.
+
+<img width="1057" height="511" alt="image" src="https://github.com/user-attachments/assets/c28d250c-22bc-48a7-bcb6-5754265cfb74" />
+
 Une fois la migration terminée, la VM doit apparaître sur le nouvel hyperviseur dans la liste des VMs, tout en restant **accessible et connectée au réseau**.
+
+<img width="362" height="446" alt="image" src="https://github.com/user-attachments/assets/4c1ca48e-d83e-4e42-9dcc-bc3aed1d6bfb" />
+
+De plus, le ping entre les 2 machines doit toujours être possible.
+
+<img width="1264" height="317" alt="image" src="https://github.com/user-attachments/assets/6f932f53-3019-41dd-9709-bd6637e90c29" />

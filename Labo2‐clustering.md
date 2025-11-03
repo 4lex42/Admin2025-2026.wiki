@@ -88,7 +88,7 @@ Le tableau ci-dessous résume leur configuration :
 Voici un aperçu de la configuration finale dans Proxmox (vue depuis `hyps2601`) :
 
 <img width="1364" height="450" alt="image" src="https://github.com/user-attachments/assets/33efbeb3-d6b0-48cd-a20d-2640644a72a2" />
-<img width="1267" height="400" alt="image" src="https://github.com/user-attachments/assets/db210d8d-1ad5-4d91-a89b-6b28083b0885" />
+<img width="1915" height="583" alt="image" src="https://github.com/user-attachments/assets/3678bfb2-98c9-47e0-b1dc-e9ba151e2048" />
 
 ### 2.3 Vérification
 

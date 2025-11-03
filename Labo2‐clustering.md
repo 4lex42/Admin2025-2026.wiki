@@ -162,6 +162,8 @@ Et on choisit :
 - **Migration Network :** `10.250.1.26/24`
 - **Type :** Secure (chiffré)
 
+<img width="433" height="186" alt="image" src="https://github.com/user-attachments/assets/76803c20-77dd-42a2-af31-06e19ecd7739" />
+
 ### 3.5 Résultat final
 
 Notre cluster est maintenant opérationnel :

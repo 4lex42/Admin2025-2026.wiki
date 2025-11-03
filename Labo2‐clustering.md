@@ -47,6 +47,14 @@ Ces éléments sont indispensables pour pouvoir créer le cluster et relier le s
 Si ce n’est pas encore fait, vous pouvez suivre toutes les étapes du premier labo ici :  
 [Labo 1 – Discovery](https://github.com/4lex42/Admin2025-2026/wiki/Labo1%E2%80%90discovery)
 
+De plus, il faut configurer le 2ème hyperviseur comme lors du premier labo et créer une deuxième VM Debian pour finir ce labo.
+
+<img width="538" height="163" alt="image" src="https://github.com/user-attachments/assets/0628bf52-9042-4ee2-b833-709945fb317e" />
+
+Le deuxième hyperviseur doit avoir l'ip 10.80.31.1**GID**.
+
+Il faut également configurer la seconde VM comme dans le labo 1.
+
 ## 2. Mise en place du réseau
 
 Avant de pouvoir créer le cluster, il faut d’abord bien préparer le réseau sur nos deux serveurs **Proxmox**.  

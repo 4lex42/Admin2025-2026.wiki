@@ -1,3 +1,7 @@
+Aurélien Lannoye
+Fabian Moné Canadell
+Alex Laroy
+
 # Labo2 – Clustering
 Le but de ce labo était d’apprendre à **lier deux serveurs Proxmox** ensemble pour former un **cluster**, et de les connecter à un stockage commun.
 Grâce à ça, les deux serveurs peuvent **partager les mêmes disques et déplacer des machines virtuelles** facilement entre eux.

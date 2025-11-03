@@ -185,10 +185,9 @@ Pour ça, on va dans :
 
 Puis on remplit les champs comme suit :
 
-<img width="743" height="421" alt="image" src="https://github.com/user-attachments/assets/7896b8d8-9aed-485e-a285-f10fcd1ba2f8" />
+<img width="745" height="303" alt="image" src="https://github.com/user-attachments/assets/9b3efaeb-b37d-4b3b-9f42-5f68c18c8528" />
 
 Cela permet à nos deux hyperviseurs d’accéder au même volume iSCSI à travers le réseau SAN (`10.250.0.x`).
-
 
 ### 4.2 Création du LVM sur le stockage iSCSI
 
@@ -199,6 +198,7 @@ Toujours dans **Datacenter → Storage → Add → LVM**, on renseigne :
 <img width="658" height="388" alt="image" src="https://github.com/user-attachments/assets/e701365f-2bc1-4f10-a322-528787b8a890" />  
 
 Grâce à ça, les deux hyperviseurs verront le même espace de stockage pour héberger les VMs.
+
 ### 4.3 Résultat final
 
 Notre SAN est maintenant configuré et partagé entre les deux nœuds du cluster.  

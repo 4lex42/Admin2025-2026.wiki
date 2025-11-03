@@ -2,7 +2,7 @@
 Le but de ce labo était d’apprendre à **lier deux serveurs Proxmox** ensemble pour former un **cluster**, et de les connecter à un stockage commun.
 Grâce à ça, les deux serveurs peuvent **partager les mêmes disques et déplacer des machines virtuelles** facilement entre eux.
 À la fin du labo, on devait avoir :
-- Deux serveurs Proxmox connectés entre eux (hyps 2601 et hyps2602 dna snotre cas)
+- Deux serveurs Proxmox connectés entre eux (hyps 2601 et hyps2602 dans notre cas)
 - Un réseau dédié **au stockage SAN**
 - Un espace de **stockage partagé**
 - Une VM capable de **communiquer et d’être migrée** d’un serveur à l’autre

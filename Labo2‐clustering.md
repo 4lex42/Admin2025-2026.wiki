@@ -112,13 +112,13 @@ L’objectif, c’est que les deux hyperviseurs puissent **travailler ensemble**
 
 ### 3.1 Création du cluster sur le premier hyperviseur
 
-On commence par créer le cluster sur le **premier Proxmox** (`hyps2601`).  
+On commence par créer le cluster sur le **premier Proxmox** (`hyps2601`) à son adresse ip dans la jump.  
 Pour ça, on va dans :
 
 **Datacenter -> Cluster -> Create Cluster**
 
 - **Nom du cluster :** `cluster-26`  
-- **Link 0 :** on choisit le bridge `migration` (dans notre cas ce sera 10.250.1.26)
+- **Network cluster :** on choisit le bridge `migration` (dans notre cas ce sera 10.250.1.26)
 
 Une fois le cluster créé, il apparaîtra dans la section **Cluster Information**, comme ceci :
 <img width="1126" height="404" alt="image" src="https://github.com/user-attachments/assets/83c6a17f-26de-4b2d-8cb2-10536bcb565b" />
@@ -132,7 +132,8 @@ Les infos importantes sont :
 - L’adresse IP du premier hyperviseur (`172.31.80.26`)
 - La **clé d’authentification (Information)** générée automatiquement
 - La **fingerprint**
-- Et le **réseau de cluster** (ici : `10.250.1.26` via `migration`)
+
+Nous allons copier ces informations grâce au bouton **Copy Information**.
 
 ### 3.3 Rejoindre le cluster depuis le deuxième hyperviseur
 

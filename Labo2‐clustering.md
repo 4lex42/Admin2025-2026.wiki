@@ -243,4 +243,9 @@ Une fois la migration terminée, la VM doit apparaître sur le nouvel hyperviseu
 
 De plus, le ping entre les 2 machines doit toujours être possible.
 
-<img width="1264" height="317" alt="image" src="https://github.com/user-attachments/assets/6f932f53-3019-41dd-9709-bd6637e90c29" />
+<img width="1169" height="434" alt="Capture d&#39;écran 2025-11-03 090751" src="https://github.com/user-attachments/assets/a6a9292a-41e8-4e81-8a67-0a65b211139e" />
+
+Au terme de ce labo, notre infrastructure Proxmox ressemble à ça:
+
+<img width="976" height="649" alt="Capture d&#39;écran 2025-11-03 081836" src="https://github.com/user-attachments/assets/888ed471-1e30-45fd-94c4-4dd894ace778" />
+

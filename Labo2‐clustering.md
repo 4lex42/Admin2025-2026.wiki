@@ -249,3 +249,4 @@ Au terme de ce labo, notre infrastructure Proxmox ressemble à ça:
 
 <img width="976" height="649" alt="Capture d&#39;écran 2025-11-03 081836" src="https://github.com/user-attachments/assets/888ed471-1e30-45fd-94c4-4dd894ace778" />
 
+Les 2 hyperviseurs sont en communication avec le pfSense configuré au labo précédent, permettant ainsi de communiquer avec internet. De plus, les 2 hyperviseurs sont reliés au SAN, permettant une bonne communication entre eux.

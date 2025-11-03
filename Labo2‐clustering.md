@@ -51,7 +51,7 @@ De plus, il faut configurer le 2ème hyperviseur comme lors du premier labo et c
 
 <img width="538" height="163" alt="image" src="https://github.com/user-attachments/assets/0628bf52-9042-4ee2-b833-709945fb317e" />
 
-Le deuxième hyperviseur doit avoir l'ip 10.80.31.1**GID**.
+Le deuxième hyperviseur doit avoir l'ip 10.80.31.1**GID** (donc 10.80.31.126 pour nous).
 
 Il faut également configurer la seconde VM comme dans le labo 1.
 

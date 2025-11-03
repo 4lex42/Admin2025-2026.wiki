@@ -99,7 +99,8 @@ Exemple :
 - Depuis `hyps2602`, un ping vers `10.250.1.26` et `10.250.0.26` doit répondre.
 
 Si tout fonctionne, la préparation réseau est terminée et on peut passer à la création du cluster !
-<img width="582" height="227" alt="image" src="https://github.com/user-attachments/assets/30c40068-1ce5-4461-9704-8fdec8d7be59" />
+<img width="731" height="435" alt="image" src="https://github.com/user-attachments/assets/2f5c1ec4-921b-418e-961a-0f8985ebc92a" />
+<img width="739" height="431" alt="image" src="https://github.com/user-attachments/assets/e3521cbe-f4dd-441c-ba54-dfc069dbefb5" />
 
 ## 3. Création du cluster
 

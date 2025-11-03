@@ -185,7 +185,8 @@ Pour ça, on va dans :
 
 Puis on remplit les champs comme suit :
 
-<img width="622" height="292" alt="image" src="https://github.com/user-attachments/assets/4dabd944-2399-414e-a43f-88db1621c6a2" />  
+<img width="743" height="421" alt="image" src="https://github.com/user-attachments/assets/7896b8d8-9aed-485e-a285-f10fcd1ba2f8" />
+
 Cela permet à nos deux hyperviseurs d’accéder au même volume iSCSI à travers le réseau SAN (`10.250.0.x`).
 
 

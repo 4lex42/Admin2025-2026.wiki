@@ -9,3 +9,476 @@ Dans cette documentation, nous allons expliquer toutes les étapes que nous avon
 4. [Configuration du domaine](#4-configuration-du-domaine)
 5. [Gestion de l’AD avec la console ADUC](#5-gestion-de-lad-avec-la-console-aduc)
 6. [Gestion du domaine](#6-gestion-du-domaine)
+
+## 1. Avant de commencer
+
+Avant de commencer ce troisième labo, nous devons avoir terminé les deux premiers, car toute la configuration de ce TP repose dessus.  
+En particulier, il faut déjà avoir :
+
+- Un **pare-feu pfSense** complètement fonctionnel (Labo 1)  
+- Un ou plusieurs **serveurs Proxmox** installés et configurés  
+- Un **cluster Proxmox** opérationnel (Labo 2)  
+- Un **stockage partagé** accessible depuis le cluster  
+- Une **VM Debian ou Windows** qui fonctionne correctement (pour les tests réseau)
+
+Si ce n’est pas encore fait, vous pouvez retrouver la documentation complète des deux premiers labs ici :
+
+- **Labo 1 – Discovery**  
+  https://github.com/4lex42/Admin2025-2026/wiki/Labo1%E2%80%90discovery
+
+- **Labo 2 – Clustering**  
+  https://github.com/4lex42/Admin2025-2026/wiki/Labo2%E2%80%90clustering
+
+Ces prérequis sont indispensables pour pouvoir installer Windows Server, configurer Active Directory et utiliser correctement le stockage partagé dans ce labo.
+
+## 2. Préparation du stockage
+
+Avant de pouvoir installer Windows Server, on doit d’abord préparer un espace de stockage que notre cluster pourra utiliser.  
+L’idée, c’est d’avoir un endroit **partagé entre nos deux hyperviseurs**, où on pourra mettre le disque de Windows Server et, plus tard, d’autres machines liées à Active Directory.
+
+### 2.1 Vérification du stockage partagé
+
+Comme on l’a déjà configuré dans le Labo 2, on dispose d’un **SAN iSCSI + LVM partagé**.  
+Du coup, on commence par vérifier que tout est bien visible dans :
+
+**Datacenter → Storage**
+
+Normalement, on doit voir :
+
+- un stockage **iSCSI** (qui pointe vers le SAN)
+- un **LVM partagé** (par exemple `VMsLVM`)
+
+Tant que les deux hyperviseurs voient le même stockage en mode *Shared*, on est bon pour continuer.
+
+### 2.2 Choisir le stockage pour Windows Server
+
+Pour notre VM Windows Server 2022, on va utiliser le **LVM partagé**, comme ça la machine pourra être migrée d’un hyperviseur à l’autre sans problème.  
+Ça garantit aussi qu’elle restera disponible même si un des Proxmox tombe.
+
+Donc, quand on créera la VM, on choisira :
+
+- **Target Storage :** le LVM partagé (ex : `VMsLVM`)
+- Le format peut rester par défaut (raw ou qcow2)
+
+### 2.3 Importer l’ISO de Windows Server
+
+Maintenant, on doit envoyer l’ISO Windows Server 2022 dans Proxmox :
+
+1. Aller dans **Datacenter → Storage → local → ISO Images**
+2. Cliquer sur **Upload**
+3. Sélectionner l’ISO fournie dans le labo
+4. Attendre que l’upload se termine
+
+Une fois que l’ISO apparaît dans la liste, tout est prêt pour la création de la VM Windows.
+
+## 3. Installation de Windows Server
+
+Maintenant que notre stockage est prêt, on peut créer et installer notre machine Windows Server 2022.  
+Cette VM servira plus tard pour installer **Active Directory**, donc on doit bien préparer sa configuration dès le début.
+
+### 3.1 Création de la VM Windows Server
+
+On commence par créer une nouvelle VM depuis l’interface Proxmox :
+
+1. Clic droit sur votre hyperviseur → **Create VM**
+2. Donner un nom clair, par exemple :  
+   **win-ad-26**
+3. Dans l’onglet **OS**, sélectionner l’ISO de Windows Server 2022 qu’on a uploadé juste avant.
+4. Dans **System**, laisser les options par défaut.
+5. Dans **Disks**, choisir :
+   - **Bus/Device :** SCSI (ou VirtIO SCSI)
+   - **Storage :** le LVM partagé (ex : `VMsLVM`)
+   - **Disque :** 40 Go suffit pour l’AD
+6. Dans **CPU**, mettre :
+   - **2 cores**
+7. Dans **Memory**, mettre :
+   - **4 Go (4096 Mo)** minimum
+8. Dans **Network** :
+   - Adapter : **VirtIO**
+   - **VLAN Tag : 260** (le même VLAN que dans pfSense)
+9. Vérifier le résumé, puis cliquer sur **Finish**.
+
+La VM Windows Server est créée.
+
+### 3.2 Installation de Windows Server 2022
+
+On démarre la VM, puis on va dans **Console**.  
+L’installation de Windows apparaît :
+
+1. Choisir la langue → **Next**
+2. Cliquer sur **Install Now**
+3. Sélectionner l’édition :
+   - **Windows Server 2022 Standard (Desktop Experience)**
+4. Accepter la licence
+5. Choisir "Custom Install"
+6. Sélectionner le disque (celui sur le LVM partagé)
+7. L’installation démarre automatiquement
+
+Après le redémarrage, Windows demande de définir le mot de passe administrateur :
+
+- **Utilisateur :** Administrator  
+- **Mot de passe :** un mot de passe fort (celui demandé dans le labo)
+
+Une fois connecté, on arrive sur le bureau Windows Server 2022.
+
+### 3.3 Configuration réseau dans Windows
+
+Pour que Windows puisse communiquer avec pfSense et le reste du réseau :
+
+1. Ouvrir **Network Settings**
+2. Modifier l’adresse IPv4 :
+   - **Adresse IP :** 10.26.0.10 (par exemple)
+   - **Masque :** 255.255.255.0
+   - **Passerelle :** 10.26.0.254 (pfSense VLAN 260)
+3. DNS :
+   - **DNS temporaire :** 1.1.1.1  
+   (on le changera plus tard quand le domaine sera créé)
+
+Ensuite, on vérifie que tout fonctionne :
+
+- `ping 10.26.0.254` → OK  
+- `ping www.google.com` → OK  
+
+Si tout répond, Windows Server est correctement connecté au réseau.
+
+### 3.4 Mise à jour des pilotes VirtIO (important)
+
+Pour de meilleures performances, il faut installer les drivers VirtIO :
+
+1. Attacher l’ISO **virtio-win** depuis Proxmox (Hardware → CD/DVD → Use ISO)
+2. Ouvrir le disque dans Windows
+3. Installer :
+   - Drivers SCSI
+   - Drivers réseau VirtIO
+   - Balloon Service (optionnel mais conseillé)
+
+Une fois fait, la VM sera plus rapide et stable.
+
+
+## 4. Configuration du domaine
+
+Maintenant que notre Windows Server 2022 est installé et configuré correctement sur le réseau, on peut enfin passer à la partie la plus importante de ce labo : la création de notre **domaine Active Directory**.
+
+Le but ici est de transformer notre machine Windows en **contrôleur de domaine (DC)**, ce qui va nous permettre de gérer les utilisateurs, les groupes et les permissions dans tout le réseau.
+
+
+### 4.1 Installation du rôle Active Directory
+
+On commence par installer le rôle AD directement depuis Windows :
+
+1. Ouvrir **Server Manager**
+2. Aller dans **Add roles and features**
+3. Passer les pages “Before you begin”, “Installation type”, etc.
+4. Dans **Server Roles**, cocher :
+   - **Active Directory Domain Services**
+   - (Windows ajoute automatiquement DNS Server, c'est normal)
+5. Confirmer et lancer l’installation
+
+Une fois le rôle installé, une alerte apparaît en haut à droite dans Server Manager :
+
+**“Promote this server to a domain controller”**  
+C’est sur ce bouton qu’on clique pour démarrer la configuration.
+
+
+### 4.2 Création du domaine Active Directory
+
+On va maintenant créer **notre propre domaine**.
+
+Dans la fenêtre de promotion :
+
+1. Choisir **Add a new forest**
+2. Pour le **nom du domaine**, utiliser celui demandé dans les consignes :
+   - `ad.gid26.be`  
+     (ou le format utilisé par votre prof, l’important étant d’avoir un vrai nom FQDN)
+
+3. Laisser la **Domain Functional Level** sur la valeur par défaut (Windows Server 2016+)
+4. Définir le mot de passe DSRM (un mot de passe admin à garder au cas où)
+5. Laisser les options DNS par défaut
+6. Valider le NetBIOS name proposé (ex : `AD26`)
+7. Laisser les paths par défaut
+8. Cliquer sur **Install**
+
+Le serveur va redémarrer automatiquement.
+
+
+### 4.3 Premier login dans le domaine
+
+Après le reboot, vous verrez que l’écran de connexion a changé.
+
+Le login doit maintenant être :
+
+- **Utilisateur :** `AD26\Administrator`  
+- **Mot de passe :** celui que vous avez défini lors de l’installation de Windows
+
+Si vous arrivez sur le bureau, c’est que **votre domaine est créé et actif**.
+
+
+### 4.4 Configuration du DNS
+
+Comme AD installe son propre serveur DNS, il faut maintenant mettre à jour la configuration réseau de Windows pour utiliser **son propre DNS** :
+
+1. Aller dans les paramètres de la carte réseau
+2. Modifier IPv4
+3. Mettre :
+   - **DNS principal :** l’IP du serveur lui-même  
+     (ex : `10.26.0.10`)
+   - **DNS secondaire :** vide (ou 1.1.1.1 en secours)
+
+Ensuite, tester avec PowerShell :
+
+```
+nslookup ad.gid26.be
+nslookup google.com
+```
+
+Si les deux fonctionnent, le DNS est bien configuré.
+
+
+### 4.5 Vérification de l’Active Directory
+
+Pour vérifier que tout fonctionne, on ouvre :
+
+- **Tools → Active Directory Users and Computers**
+
+Vous devriez voir :
+
+- Votre domaine (`ad.gid26.be`)
+- Les OU par défaut (Users, Computers…)
+- Le contrôleur de domaine dans “Domain Controllers”
+
+Ça confirme que l’AD est bien opérationnel et prêt pour la gestion des utilisateurs.
+## 5. Gestion de l’AD avec la console ADUC
+
+Maintenant que notre domaine est créé et que notre serveur est devenu un contrôleur de domaine, on peut commencer à le **gérer correctement avec la console ADUC**  
+(Active Directory Users and Computers).
+
+Cette console nous permet de :
+- créer des **OU (Organizational Units)**,
+- ajouter des **utilisateurs**,
+- créer des **groupes**,
+- organiser l’arborescence du domaine.
+
+C’est l’outil principal pour administrer l’Active Directory.
+
+
+### 5.1 Ouverture de la console ADUC
+
+Pour ouvrir la console :
+
+1. Aller dans **Start**
+2. Chercher **Active Directory Users and Computers**
+3. Lancer l’outil
+
+On voit alors apparaître toute l’arborescence de notre domaine, par exemple :
+
+- ad.gid26.be  
+  - Builtin  
+  - Computers  
+  - Domain Controllers  
+  - Users  
+  - etc.
+
+On va maintenant organiser tout ça proprement.
+
+
+### 5.2 Création de la structure des OU
+
+La première étape est de créer une vraie structure pour ranger les futurs comptes.  
+On évite de laisser les utilisateurs dans le dossier “Users”, car ce n’est pas propre.
+
+On crée les OU suivantes :
+
+- **GID26**
+  - **Users**
+  - **Groups**
+  - **Computers**
+
+Pour les créer :
+
+1. Clic droit sur le nom du domaine  
+2. **New → Organizational Unit**
+3. Donner un nom (ex : `GID26`)
+4. Refaire la même chose pour `Users`, `Groups`, `Computers` à l'intérieur
+
+Une fois terminé, notre arborescence est beaucoup plus propre.
+
+
+### 5.3 Création de comptes utilisateurs
+
+On peut maintenant ajouter des utilisateurs dans notre domaine.
+
+Exemple (mais à adapter avec les vrais prénoms/membres du groupe) :
+
+- alex.laroy
+- aurelien.lannoye
+- fabian.mone
+
+Pour ajouter un utilisateur :
+
+1. Aller dans `GID26 → Users`
+2. Clic droit → **New → User**
+3. Remplir :
+   - First name  
+   - Last name  
+   - User logon name (ex : `alex.laroy`)
+4. Définir un mot de passe  
+5. Choisir les options :
+   - *User must change password at next logon* (souvent demandé)
+   - Ou le décocher si ce n’est pas nécessaire
+
+L’utilisateur apparaît alors dans la liste.
+
+
+### 5.4 Création des groupes
+
+Pour gérer proprement les permissions, on crée toujours des groupes.
+
+Dans `GID26 → Groups`, créer :
+
+1. **GID26-Admins**
+2. **GID26-Users**
+
+Méthode :
+
+1. Clic droit → **New → Group**
+2. Group name : `GID26-Admins`
+3. Scope : **Global**
+4. Type : **Security**
+5. Créer
+
+Refaire pour `GID26-Users`.
+
+
+### 5.5 Ajouter les utilisateurs dans les groupes
+
+Dernière étape : ranger les utilisateurs dans les groupes.
+
+Exemple :
+- Vos trois comptes → GID26-Admins
+- Des utilisateurs “normaux” → GID26-Users
+
+Pour ajouter quelqu’un dans un groupe :
+
+1. Double-cliquer sur le groupe
+2. Onglet **Members**
+3. **Add**
+4. Tapez le nom de l’utilisateur
+5. Valider
+
+C’est fait !
+
+
+### 5.6 Vérification générale
+
+Pour vérifier que tout est bien en place :
+
+- Les OU existent et sont correctement structurées  
+- Les comptes utilisateurs apparaissent dans `GID26 → Users`  
+- Les groupes sont présents dans `GID26 → Groups`  
+- Les utilisateurs sont bien membres des bons groupes  
+- La console ADUC ne montre aucune erreur
+
+À partir de maintenant, notre AD est totalement prêt pour gérer des permissions, des stratégies GPO, et accueillir des machines clientes.
+
+## 6. Gestion du domaine
+
+Maintenant que notre Active Directory est configuré et que nos utilisateurs/groupes sont en place, on peut commencer à **gérer vraiment le domaine**.  
+L’idée ici est de vérifier que tout fonctionne correctement, et de préparer l’environnement pour accueillir des machines clientes.
+
+Cette partie nous permet aussi de confirmer que :
+- le DNS fonctionne,
+- le contrôleur de domaine répond bien,
+- notre structure AD est prête pour la suite.
+
+
+### 6.1 Vérification du DNS
+
+Comme on l’a vu dans la configuration du domaine, Windows a automatiquement installé :
+- un serveur **DNS**
+- avec les zones directes et inverses nécessaires
+
+On vérifie tout ça dans :
+
+**Tools → DNS**
+
+Dans la zone directe, on doit retrouver :
+- notre domaine : `ad.gid26.be`
+- les enregistrements importants :  
+  - `DC`  
+  - le `NS` du domaine  
+  - les machines ajoutées au domaine
+
+Dans la zone inverse (10.80.31.172 par exemple), on doit voir :
+- le PTR correspondant à notre contrôleur de domaine
+
+Si tout s’affiche correctement, le DNS est opérationnel.
+
+
+### 6.2 Vérification du contrôleur de domaine
+
+Pour s’assurer que le domaine tourne correctement, on utilise l'outil :
+
+**Tools → Active Directory Sites and Services**
+
+On vérifie que :
+- le site **Default-First-Site-Name** contient bien notre serveur  
+- les connexions NTDS sont présentes  
+- aucune erreur ne remonte
+
+Si tout est vert, c’est que notre DC fonctionne comme prévu.
+
+
+### 6.3 Préparation pour l'ajout de machines clientes
+
+Le but final d’un domaine AD, c’est de permettre à des **machines clientes Windows** de se joindre au domaine, puis d'appliquer des règles (GPO, permissions, etc.).
+
+Pour vérifier que le domaine accepte la jonction :
+
+1. Ouvrir une machine Windows (VM test ou autre)
+2. Dans **System → Rename this PC / Domain**
+3. Entrer le domaine :  
+   `ad.gid26.be`
+4. Donner un utilisateur du domaine ayant les droits (un des admins qu’on a créés)
+5. Redémarrer la machine
+
+Si tout se passe bien, la machine apparaît automatiquement dans :
+
+**ADUC → Computers**  
+(ou dans votre OU `GID26 → Computers` si vous la déplacez).
+
+
+### 6.4 Gestion des objets du domaine
+
+Dans AD, on peut aussi gérer :
+
+- les **ordinateurs**
+- les **groupes**
+- les **services**
+- les **droits d’administration**
+- les **politiques de sécurité**
+
+Quelques exemples de gestion classique :
+
+- Renommer ou déplacer une machine dans la bonne OU  
+- Ajouter un utilisateur à un nouveau groupe  
+- Modifier les droits d’un groupe (Administrators, Remote Desktop Users, etc.)  
+- Désactiver un compte utilisateur  
+- Verrouiller ou réactiver un mot de passe  
+
+Ce sont des manipulations qu’on utilise tout le temps en entreprise.
+
+
+### 6.5 Vérification générale du domaine
+
+Pour terminer cette partie, on fait un petit contrôle :
+
+- Le contrôleur de domaine répond en ping  
+- On peut ping le domaine :  
+  `ping ad.gid26.be`  
+- Une machine cliente peut rejoindre le domaine  
+- Les utilisateurs peuvent se connecter avec leurs identifiants AD  
+- Les groupes sont fonctionnels  
+- Le DNS résout bien les noms du domaine
+
+Une fois tout ça validé, votre domaine AD est prêt à être utilisé et à recevoir des politiques (GPO), des partages, des permissions, etc.
+

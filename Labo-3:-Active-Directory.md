@@ -2,6 +2,7 @@
 Aurélien Lannoye  
 Fabian Moné Canadell  
 Alex Laroy  
+### Description du labo
 Dans cette documentation, nous allons expliquer toutes les étapes que nous avons suivies pour installer un **contrôleur de domaine Active Directory**, ajouter un **poste client Windows** au domaine, et configurer les fonctionnalités essentielles comme DNS, DHCP, les utilisateurs, les groupes et les GPO.
 
 ## Sommaire

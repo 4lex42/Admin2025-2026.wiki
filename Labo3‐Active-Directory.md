@@ -297,6 +297,45 @@ Notre contrôleur de domaine est maintenant pleinement fonctionnel :
 - OU, utilisateurs et groupes opérationnels  
 - Structure prête pour intégrer les machines clientes
 
+### 4.6 Création de la zone DNS inversée (Reverse Lookup Zone)
+Pour permettre la résolution inverse (IP -> Nom de machine), on doit créer une zone de recherche inversée.
+1. Ouvrir DNS Manager depuis Server **Manager → Tools → DNS**
+
+2. Clic droit sur Reverse **Lookup Zones -> New Zone**
+<img width="636" height="123" alt="image" src="https://github.com/user-attachments/assets/c119afd2-443c-4eae-bd98-20be9743a240" />
+
+3. Laisser **Primary Zone** (par défaut)
+<img width="412" height="307" alt="image" src="https://github.com/user-attachments/assets/6b5d9ec6-0310-4f3d-aadf-e2f050e1cd01" />
+
+4. Choisir To all **DNS servers** running on domain controllers in this domain
+<img width="404" height="303" alt="image" src="https://github.com/user-attachments/assets/99f6e532-9240-48a5-9dcc-4153c6dfa87f" />
+
+5. Sélectionner **IPv4 Reverse Lookup Zone**
+<img width="411" height="300" alt="image" src="https://github.com/user-attachments/assets/ee52e8b0-1100-40a9-8400-234d52726048" />
+
+6. Entrer le **Network ID** (selon votre IP, ici 10.26.0)
+<img width="408" height="304" alt="image" src="https://github.com/user-attachments/assets/d0544ec0-b9c1-4f4f-be0a-7bcac79d1d0b" />
+
+7. Laisser **Allow only secure dynamic updates**
+<img width="410" height="315" alt="image" src="https://github.com/user-attachments/assets/f5bc16f0-25fc-4b88-9a54-33ae0efd47f6" />
+
+8. Terminer en cliquant sur **Finish**
+<img width="270" height="311" alt="image" src="https://github.com/user-attachments/assets/21c8abc6-14fd-49b2-b610-a3db06297209" />
+
+9. Résultat dans la console **DNS après création**
+<img width="170" height="127" alt="image" src="https://github.com/user-attachments/assets/f9601b28-000f-4af7-b2fa-18580e8b6c52" />
+
+### Ajout d’un enregistrement PTR (reverse DNS)
+Pour associer une **IP** au nom du serveur :  
+1. Clic droit sur la zone créée -> New Pointer (PTR)
+<img width="286" height="225" alt="image" src="https://github.com/user-attachments/assets/deef4992-2786-4407-a757-a702c92eba03" />
+
+2. Remplir les champs avec :
+- Host IP : ```10.26.0.10```
+
+- Host name : ```DC-SRV01.g26.lab```
+<img width="339" height="379" alt="image" src="https://github.com/user-attachments/assets/83ac2bbb-32b2-4931-b8bc-305026365b07" />
+
 ## 5. Gestion de l’AD avec la console ADUC
 
 Maintenant que notre domaine est créé et que notre serveur est devenu un contrôleur de domaine, on peut commencer à le **gérer correctement avec la console ADUC**  

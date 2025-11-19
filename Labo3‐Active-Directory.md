@@ -290,7 +290,7 @@ Voici les premières actions réalisées dans Active Directory :
 Après avoir créé un utilisateur et un groupe, on peut vérifier que notre Active Directory fonctionne bien en ajoutant l’utilisateur dans un groupe.
 
 On fait clic droit sur le groupe → **Properties** → onglet **Members** → **Add** → on sélectionne l’utilisateur.
-<img width="816" height="500" alt="image" src="https://github.com/user-attachments/assets/e68bb3ba-7c32-4bbd-a045-017c5492fcba" />
+<img width="816" height="500" alt="image" src="https://github.com/user-attachments/assets/e68bb3ba-7c32-4bbd-a045-017c5492fcba" />  
 Notre contrôleur de domaine est maintenant pleinement fonctionnel :  
 - Domaine créé  
 - DNS configuré  

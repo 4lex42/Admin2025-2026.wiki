@@ -215,14 +215,18 @@ On va maintenant créer **notre propre domaine**.
 Dans la fenêtre de promotion :
 
 1. Choisir **Add a new forest**
+<img width="492" height="186" alt="image" src="https://github.com/user-attachments/assets/2b4f2823-e710-4f6e-b81f-8007adafbdc9" />
+
 2. Pour le **nom du domaine**, utiliser celui demandé dans les consignes :
-   - `ad.gid26.be`  
-     (ou le format utilisé par votre prof, l’important étant d’avoir un vrai nom FQDN)
+   - `g26.lab`  
+
 
 3. Laisser la **Domain Functional Level** sur la valeur par défaut (Windows Server 2016+)
 4. Définir le mot de passe DSRM (un mot de passe admin à garder au cas où)
 5. Laisser les options DNS par défaut
-6. Valider le NetBIOS name proposé (ex : `AD26`)
+6. Valider le NetBIOS name proposé (ex : `G26` pour nous)  
+<img width="484" height="68" alt="image" src="https://github.com/user-attachments/assets/1ca21ba9-718c-441d-9790-678185221ff5" />
+
 7. Laisser les paths par défaut
 8. Cliquer sur **Install**
 
@@ -235,7 +239,7 @@ Après le reboot, vous verrez que l’écran de connexion a changé.
 
 Le login doit maintenant être :
 
-- **Utilisateur :** `AD26\Administrator`  
+- **Utilisateur :** `G26\Administrator`  
 - **Mot de passe :** celui que vous avez défini lors de l’installation de Windows
 
 Si vous arrivez sur le bureau, c’est que **votre domaine est créé et actif**.
@@ -255,26 +259,44 @@ Comme AD installe son propre serveur DNS, il faut maintenant mettre à jour la c
 Ensuite, tester avec PowerShell :
 
 ```
-nslookup ad.gid26.be
+nslookup g26.lab
 nslookup google.com
 ```
 
 Si les deux fonctionnent, le DNS est bien configuré.
 
 
-### 4.5 Vérification de l’Active Directory
+### 4.5 Test et première utilisation de l’Active Directory
+Maintenant que notre domaine est installé et que le serveur a redémarré, on peut commencer à utiliser Active Directory pour créer les premières unités d'organisation, utilisateurs et groupes.  
 
-Pour vérifier que tout fonctionne, on ouvre :
+Voici les premières actions réalisées dans Active Directory :  
+- Accès au menu Tools -> Active Directory Users and Computers
+<img width="391" height="180" alt="image" src="https://github.com/user-attachments/assets/381bac74-3344-46c7-a2ef-0caa6ae10295" />
 
-- **Tools → Active Directory Users and Computers**
+- Cliquez droit -> New -> Organizational Unit
+<img width="841" height="597" alt="image" src="https://github.com/user-attachments/assets/e88ce075-19f0-4de1-95a0-30826a4a8771" />
 
-Vous devriez voir :
+- Création d’utilisateur
+<img width="486" height="362" alt="image" src="https://github.com/user-attachments/assets/9fbb9fc6-288f-4835-8b07-ca7dfa448550" />
 
-- Votre domaine (`ad.gid26.be`)
-- Les OU par défaut (Users, Computers…)
-- Le contrôleur de domaine dans “Domain Controllers”
+- Création de groupe
+<img width="480" height="408" alt="image" src="https://github.com/user-attachments/assets/289394af-51a7-41c5-b118-2ed2a2bf5249" />
 
-Ça confirme que l’AD est bien opérationnel et prêt pour la gestion des utilisateurs.
+- Résultat dans l’arborescence  
+<img width="204" height="254" alt="image" src="https://github.com/user-attachments/assets/7155d929-ee2a-4df5-b64d-a7269999dba1" />
+<img width="850" height="377" alt="image" src="https://github.com/user-attachments/assets/e2c4c749-f6d2-4730-8a49-551b444881dc" />
+<img width="838" height="385" alt="image" src="https://github.com/user-attachments/assets/2a0b97eb-b19e-49c4-99b8-1fb0aa5c8928" />
+
+Après avoir créé un utilisateur et un groupe, on peut vérifier que notre Active Directory fonctionne bien en ajoutant l’utilisateur dans un groupe.
+
+On fait clic droit sur le groupe → **Properties** → onglet **Members** → **Add** → on sélectionne l’utilisateur.
+<img width="816" height="500" alt="image" src="https://github.com/user-attachments/assets/e68bb3ba-7c32-4bbd-a045-017c5492fcba" />
+Notre contrôleur de domaine est maintenant pleinement fonctionnel :  
+- Domaine créé  
+- DNS configuré  
+- OU, utilisateurs et groupes opérationnels  
+- Structure prête pour intégrer les machines clientes
+
 ## 5. Gestion de l’AD avec la console ADUC
 
 Maintenant que notre domaine est créé et que notre serveur est devenu un contrôleur de domaine, on peut commencer à le **gérer correctement avec la console ADUC**  

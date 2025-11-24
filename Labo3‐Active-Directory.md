@@ -88,12 +88,12 @@ On commence par créer une nouvelle VM depuis l’interface Proxmox :
 
 1. Clic droit sur votre hyperviseur → **Create VM**
 2. Donner un nom clair, par exemple :  
-   **win-ad-26**
-3. Dans l’onglet **OS**, sélectionner l’ISO de Windows Server 2022 qu’on a uploadé juste avant.
+   **Windows-Server**
+3. Dans l’onglet **OS**, sélectionner l’ISO de Windows Server qu’on a uploadé juste avant.
 4. Dans **System**, laisser les options par défaut.
 5. Dans **Disks**, choisir :
    - **Bus/Device :** SCSI (ou VirtIO SCSI)
-   - **Storage :** le LVM partagé (ex : `VMsLVM`)
+   - **Storage :** le stockage qui contient les iso(ex : `Large-iso`)
    - **Disque :** 40 Go suffit pour l’AD
 6. Dans **CPU**, mettre :
    - **2 cores**
@@ -105,11 +105,10 @@ On commence par créer une nouvelle VM depuis l’interface Proxmox :
 9. Display : mettre SPICE
 <img width="346" height="254" alt="image" src="https://github.com/user-attachments/assets/00cc9517-f38e-44ba-830b-102cce8aea01" />
 
-
-10. Boot Order : d’abord l’ISO Windows (ide2), ensuite l’ISO virtio-win (ide0), puis le disque.
+10. Dans les options, Boot Order : d’abord l’ISO Windows (ide2), ensuite l’ISO virtio-win (ide0), puis le disque.
 <img width="636" height="268" alt="image" src="https://github.com/user-attachments/assets/f1255369-ea35-42ff-b7a7-6dd9997bbee8" />
 
-11. Use tablet for pointer = Yes.
+11. Dans les options, Use tablet for pointer = Yes, il faut le désactiver et le réactiver pour éviter que le curseur soit décentré.
 <img width="371" height="28" alt="image" src="https://github.com/user-attachments/assets/ec5136df-afc6-46e4-ba2e-eadc947276bd" />
 
 12. Vérifier le résumé, puis cliquer sur **Finish**.
@@ -117,7 +116,7 @@ On commence par créer une nouvelle VM depuis l’interface Proxmox :
 La VM Windows Server est créée.
 
 
-### 3.2 Installation de Windows Server 2022
+### 3.2 Installation de Windows Server 2025
 
 On démarre la VM, puis on va dans **Console**.  
 L’installation de Windows apparaît :
@@ -125,13 +124,13 @@ L’installation de Windows apparaît :
 1. Choisir la langue -> **Next**
 2. Cliquer sur **Install Now**
 3. Sélectionner l’édition :
-   - **Windows Server 2022 Standard (Desktop Experience)**
+   - **Windows Server 2025 Standard (Desktop Experience)**
 4. Accepter la licence
 5. Choisir "Custom Install"
 6. Cliquer Browse
 <img width="646" height="408" alt="image" src="https://github.com/user-attachments/assets/8da34cc5-fe00-4454-aad8-1a781c85a4b8" />
 
-On sélectionne le dossier correspondant à Windows Server 2022 :  
+On sélectionne le dossier correspondant à Windows Server 2025 :  
 - amd64
 - puis 2k25
 <img width="996" height="670" alt="image" src="https://github.com/user-attachments/assets/7df492a8-d9e6-4cdf-a00c-2660d797fa83" />
@@ -144,9 +143,9 @@ Maintenant, on sélectionne le disque principal (celui de ±40 Go) puis Next.
 Après le redémarrage, Windows demande de définir le mot de passe administrateur :
 
 - **Utilisateur :** Administrator  
-- **Mot de passe :** un mot de passe fort (celui demandé dans le labo)
+- **Mot de passe :** un mot de passe fort (celui demandé dans le labo).
 
-Une fois connecté, on arrive sur le bureau Windows Server 2022.
+Une fois connecté, on arrive sur le bureau Windows Server 2025.
 
 ### 3.3 Configuration réseau dans Windows
 
@@ -154,7 +153,7 @@ Pour que Windows puisse communiquer avec pfSense et le reste du réseau :
 
 1. Ouvrir **Network Settings**
 2. Modifier l’adresse IPv4 :
-   - **Adresse IP :** 10.26.0.10 (par exemple)
+   - **Adresse IP :** 10.26.0.X (par exemple: 10.26.0.10)
    - **Masque :** 255.255.255.0
    - **Passerelle :** 10.26.0.254 (pfSense VLAN 260)  
 <img width="360" height="244" alt="image" src="https://github.com/user-attachments/assets/1a14a44b-bf94-4fcc-b5eb-b0c821170513" />
@@ -183,7 +182,7 @@ Pour de meilleures performances, il faut installer les drivers VirtIO :
 
 ## 4. Configuration du domaine
 
-Maintenant que notre Windows Server 2022 est installé et configuré correctement sur le réseau, on peut enfin passer à la partie la plus importante de ce labo : la création de notre **domaine Active Directory**.
+Maintenant que notre Windows Server 2025 est installé et configuré correctement sur le réseau, on peut enfin passer à la partie la plus importante de ce labo : la création de notre **domaine Active Directory**.
 
 Le but ici est de transformer notre machine Windows en **contrôleur de domaine (DC)**, ce qui va nous permettre de gérer les utilisateurs, les groupes et les permissions dans tout le réseau.
 

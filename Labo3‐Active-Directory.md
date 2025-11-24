@@ -52,18 +52,17 @@ Normalement, on doit voir :
 - un stockage **iSCSI** (qui pointe vers le SAN)
 - un **LVM partagé** (par exemple `VMsLVM`)
 
-Il faut ensuite créer un nouveau directory dans l'hyperviseur où seront les VMs afin de contenir l'iso des machine windows server et client. Il faut ensuite créer un storage dans le Datacenter à partir du Directory.
+Il faut ensuite créer un nouveau directory dans l'hyperviseur où seront les VMs afin de contenir l'iso des machine windows server et client. Il faut ensuite créer un storage dans le Datacenter à partir du Directory. Il faut également supprimer le ZFS.
 <img width="1328" height="141" alt="image" src="https://github.com/user-attachments/assets/1f642ecd-4ada-46ec-82e3-d78e27495023" />
 <img width="782" height="301" alt="image" src="https://github.com/user-attachments/assets/bb41cc56-9f53-4db7-8804-38f45cb1acc1" />
 
 ### 2.2 Choisir le stockage pour Windows Server
 
-Pour notre VM Windows Server 2025, on va utiliser le **LVM partagé**, comme ça la machine pourra être migrée d’un hyperviseur à l’autre sans problème.  
-Ça garantit aussi qu’elle restera disponible même si un des Proxmox tombe.
+Pour notre VM Windows Server 2025, on va utiliser le **stockage qu'on vient de créer**, parce que c'est le seul stockage qui contient assez de place pour les ISOs des VMs.
 
 Donc, quand on créera la VM, on choisira :
 
-- **Target Storage :** le LVM partagé (ex : `VMsLVM`)
+- **Target Storage :** le nouveau storage (ex : `Large-iso`)
 - Le format peut rester par défaut (raw ou qcow2)
 
 ### 2.3 Importer l’ISO de Windows Server
@@ -79,7 +78,7 @@ Une fois que l’ISO apparaît dans la liste, tout est prêt pour la création d
 
 ## 3. Installation de Windows Server
 
-Maintenant que notre stockage est prêt, on peut créer et installer notre machine Windows Server 2022.  
+Maintenant que notre stockage est prêt, on peut créer et installer notre machine Windows Server.  
 Cette VM servira plus tard pour installer **Active Directory**, donc on doit bien préparer sa configuration dès le début.
 
 ### 3.1 Création de la VM Windows Server

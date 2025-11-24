@@ -1,7 +1,9 @@
 # TP4 – Active Directory — FSMO Roles
 
-Aurélien Lannoye 
-Fabian Moné Canadell 
+Aurélien Lannoye
+
+Fabian Moné Canadell
+
 Alex Laroy
 
 ***

@@ -52,11 +52,13 @@ Normalement, on doit voir :
 - un stockage **iSCSI** (qui pointe vers le SAN)
 - un **LVM partagé** (par exemple `VMsLVM`)
 
-Tant que les deux hyperviseurs voient le même stockage en mode *Shared*, on est bon pour continuer.
+Il faut ensuite créer un nouveau directory dans l'hyperviseur où seront les VMs afin de contenir l'iso des machine windows server et client. Il faut ensuite créer un storage dans le Datacenter à partir du Directory.
+<img width="1328" height="141" alt="image" src="https://github.com/user-attachments/assets/1f642ecd-4ada-46ec-82e3-d78e27495023" />
+<img width="782" height="301" alt="image" src="https://github.com/user-attachments/assets/bb41cc56-9f53-4db7-8804-38f45cb1acc1" />
 
 ### 2.2 Choisir le stockage pour Windows Server
 
-Pour notre VM Windows Server 2022, on va utiliser le **LVM partagé**, comme ça la machine pourra être migrée d’un hyperviseur à l’autre sans problème.  
+Pour notre VM Windows Server 2025, on va utiliser le **LVM partagé**, comme ça la machine pourra être migrée d’un hyperviseur à l’autre sans problème.  
 Ça garantit aussi qu’elle restera disponible même si un des Proxmox tombe.
 
 Donc, quand on créera la VM, on choisira :
@@ -66,7 +68,7 @@ Donc, quand on créera la VM, on choisira :
 
 ### 2.3 Importer l’ISO de Windows Server
 
-Maintenant, on doit envoyer l’ISO Windows Server 2022 dans Proxmox :
+Maintenant, on doit envoyer l’ISO Windows Server 2025 dans Proxmox :
 
 1. Aller dans **Datacenter → Storage → local → ISO Images**
 2. Cliquer sur **Upload**

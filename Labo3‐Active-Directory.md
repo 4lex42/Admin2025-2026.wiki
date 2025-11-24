@@ -25,7 +25,7 @@ En particulier, il faut déjà avoir :
 - Un **stockage partagé** accessible depuis le cluster  
 - Une **VM Debian ou Windows** qui fonctionne correctement (pour les tests réseau)
 
-Si ce n’est pas encore fait, vous pouvez retrouver la documentation complète des deux premiers labs ici :
+Si ce n’est pas encore fait, vous pouvez retrouver la documentation complète des deux premiers labos ici :
 
 - **Labo 1 – Discovery**  
   https://github.com/4lex42/Admin2025-2026/wiki/Labo1%E2%80%90discovery

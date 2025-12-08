@@ -4,7 +4,7 @@ Alex Laroy
 
 Aurélien Lannoye
 
-Fabian Moné Cannadelle
+Fabian Moné Canadell
 
 ## Table des matières
 

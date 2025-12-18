@@ -221,7 +221,7 @@ Pour limiter les conséquences d’une panne FSMO dans un environnement réel, i
 
 - tester régulièrement les scénarios de basculement.
 
-9. Conclusion
+## 9. Conclusion
 
 Ce TP nous a permis de mieux comprendre le rôle critique des FSMO dans Active Directory.  
 Chaque rôle remplit une fonction spécifique et son indisponibilité entraîne des limitations précises mais parfois bloquantes.  

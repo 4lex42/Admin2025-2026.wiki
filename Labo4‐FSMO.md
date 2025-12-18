@@ -9,21 +9,21 @@ Alex Laroy
 ---
 
 ## Sommaire
-1. Pré-requis
-2. Déploiement du second Domain Controller (DC2)
-3. Scénarios et observations par rôle FSMO
-> * Schema Master
-> * Domain Naming Master
-> * RID Master
-> * PDC Emulator
-> * Infrastructure Master
-4. Procédure de failover (transfert) des rôles FSMO
-> * Transfert via GUI
-> * Transfert via PowerShell
-> * Vérification après transfert
-> * Saisie forcée (seize) — en dernier recours
-5. Questions théoriques et recommandations
-6. Livrables attendus
+1. Introduction  
+2. Préparation de l’environnement  
+   - Mise en place d’un second contrôleur de domaine  
+3. Gestion des rôles FSMO en ligne de commande  
+4. Commandes de vérification  
+5. Scénarios de panne des rôles FSMO  
+   - Schema Master  
+   - Domain Naming Master  
+   - RID Master  
+   - PDC Emulator  
+   - Infrastructure Master  
+6. Transfert (failover) des rôles FSMO  
+7. Analyse globale des impacts  
+8. Bonnes pratiques  
+9. Conclusion
 
 ---
 

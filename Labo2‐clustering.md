@@ -259,3 +259,41 @@ Au terme de ce labo, notre infrastructure Proxmox ressemble à ça:
 <img width="976" height="649" alt="Capture d&#39;écran 2025-11-03 081836" src="https://github.com/user-attachments/assets/888ed471-1e30-45fd-94c4-4dd894ace778" />
 
 Les 2 hyperviseurs sont en communication avec le pfSense configuré au labo précédent, permettant ainsi de communiquer avec internet. De plus, les 2 hyperviseurs sont reliés au SAN, permettant une bonne communication entre eux.
+
+🟥 1 — Firewall n°1 = le firewall “WAN”
+
+Dans ton schéma c’est celui-là :
+
+Fwnv0ds1  (ou ça ressemble à un nom WAN / externe)
+
+
+➡ Son rôle :
+
+✔ se connecter à Internet
+✔ protéger votre infra interne
+✔ faire du NAT (très important ici)
+✔ séparer le réseau local du monde extérieur
+✔ gérer WAN ↔ LAN
+
+C’est le firewall exposé au public.
+
+🟦 2 — Firewall n°2 = le firewall “interne / datacenter / cluster”
+
+Ce 2ᵉ firewall :
+
+FWns0501
+
+
+➡ Son rôle est totalement différent :
+
+✔ gérer le réseau interne du cluster (management + storage)
+✔ filtrer qui parle au SAN
+✔ segmenter les réseaux hyperviseurs
+✔ isoler les VLAN internes (ex: 260/261)
+✔ faire passer le stockage + migration + heartbeat
+
+En vrai, dans le monde réel c’est typiquement appelé :
+
+DC Firewall / Datacenter Core Firewall / East-West Firewall
+
+(on dit East-West car c’est le trafic latéral entre serveurs, pas vers Internet)

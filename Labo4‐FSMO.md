@@ -225,4 +225,28 @@ Pour limiter les conséquences d’une panne FSMO dans un environnement réel, i
 
 Ce TP nous a permis de mieux comprendre le rôle critique des FSMO dans Active Directory.  
 Chaque rôle remplit une fonction spécifique et son indisponibilité entraîne des limitations précises mais parfois bloquantes.  
-La maîtrise des procédures de transfert est donc essentielle pour garantir la continuité du service.  
+La maîtrise des procédures de transfert est donc essentielle pour garantir la continuité du service. 
+
+## 10. Questions bonus
+
+Que se passe-t-il s’il n’y a PAS de RID Master ?
+Court terme : ça semble fonctionner
+
+Les utilisateurs peuvent encore se connecter
+
+Les GPO continuent de s’appliquer
+
+L’AD “a l’air OK”
+
+Parce que les DC utilisent encore leurs RID en réserve
+ Moyen / long terme : ça casse
+
+Quand un DC n’a plus de RID disponibles :
+
+Impossible de créer :
+
+Nouveaux utilisateurs
+
+Nouveaux groupes
+
+Nouveaux ordinateurs joints au domaine 

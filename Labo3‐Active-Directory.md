@@ -585,3 +585,23 @@ durée de validité
 historique
 
 verrouillage après X échecs
+
+##Changer Étapes :
+
+Group Policy Management
+
+Domaine → Default Domain Policy
+
+Edit
+
+Computer Configuration
+→ Policies
+→ Windows Settings
+→ Security Settings
+→ Account Policies
+
+Tu modifies :
+
+Password Policy
+
+Account Lockout Policy

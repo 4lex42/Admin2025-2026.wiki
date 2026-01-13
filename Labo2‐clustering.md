@@ -298,7 +298,12 @@ DC Firewall / Datacenter Core Firewall / East-West Firewall
 
 (on dit East-West car c’est le trafic latéral entre serveurs, pas vers Internet)
 
-###SAN ET UNE IP
+### SAN
 Créé un SAN, créé un Iscii, créé un LVM
 
 et si ip en plus prendre ip mettre dans le iscii
+
+## Join Cluster
+Il faut San
+
+le migration en linux bridge

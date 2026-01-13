@@ -104,3 +104,9 @@ Dans l'interface web de LibreNMS :
 4.  Répéter l'opération pour le second hôte.
 
 Une fois ajoutés, LibreNMS lance une découverte automatique. Après quelques minutes, les graphiques de trafic réseau, d'utilisation CPU et de mémoire apparaissent, confirmant que la supervision est fonctionnelle.
+
+### 4.3 Créé une nouvelle Vlan
+interface assignment, vlan, créé nouvelle
+interface assigner
+créé rules
+ajouté dans la vm le tag vlan

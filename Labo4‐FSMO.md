@@ -209,6 +209,20 @@ quit
 | PDC Emulator | Problèmes de synchronisation et d’authentification |
 | Infrastructure Master | Références inter-domaines incorrectes | 
 
+## PDC 
+
+1️⃣ Autorité sur les mots de passe
+2️⃣ Gestion des verrouillages de compte
+* Les tentatives échouées sont comptabilisées
+* Le verrouillage du compte est décidé par le PDC Emulator
+3️⃣ Référence de temps du domaine
+4️⃣ Traitement prioritaire des GPO
+* Les modifications de GPO sont écrites sur le PDC
+5️⃣ Compatibilité legacy
+* Anciennes applis
+* Scripts
+* Outils hérités
+
 ## 8. Bonnes pratiques
 
 Pour limiter les conséquences d’une panne FSMO dans un environnement réel, il est recommandé de :

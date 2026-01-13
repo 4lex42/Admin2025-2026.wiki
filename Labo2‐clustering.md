@@ -297,3 +297,8 @@ En vrai, dans le monde réel c’est typiquement appelé :
 DC Firewall / Datacenter Core Firewall / East-West Firewall
 
 (on dit East-West car c’est le trafic latéral entre serveurs, pas vers Internet)
+
+###SAN ET UNE IP
+Créé un SAN, créé un Iscii, créé un LVM
+
+et si ip en plus prendre ip mettre dans le iscii

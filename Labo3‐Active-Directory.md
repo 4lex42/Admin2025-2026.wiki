@@ -571,3 +571,17 @@ Pour terminer cette partie, on fait un petit contrôle :
 
 Une fois tout ça validé, votre domaine AD est prêt à être utilisé et à recevoir des politiques (GPO), des partages, des permissions, etc.
 
+### password policy
+Une password policy définit les règles de sécurité des mots de passe pour les comptes d’un domaine.
+
+Elle impose par exemple :
+
+longueur minimale
+
+complexité
+
+durée de validité
+
+historique
+
+verrouillage après X échecs

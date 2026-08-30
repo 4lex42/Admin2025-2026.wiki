@@ -505,3 +505,14 @@ VLAN 261 · 10.26.1.0/24 — les clients
 Adresse |	Quoi  
 10.26.1.51 |	le client Windows, VM 104  
 10.26.1.254 |	passerelle — pfSense OPT3  
+
+La séquence de vérification  
+Depuis le Shell de hyps2601, dans cet ordre :  
+```
+ping -c 2 172.31.80.126
+ping -c 2 172.31.80.226
+ping -c 2 10.250.0.126
+ping -c 2 10.250.1.126
+ping -c 2 10.26.0.254
+ping -c 2 10.26.0.10
+```

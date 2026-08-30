@@ -461,3 +461,47 @@ pfSense <-> Proxmox <-> VM <-> Internet.
 
 Ce laboratoire nous a permis de comprendre le **fonctionnement global d’une infrastructure virtualisée**, ainsi que la **configuration réseau de base** nécessaire pour la suite des projets.
 Nous sommes maintenant prêts à **déployer et configurer nos prochains services** sur cet environnement.
+
+Les points d'entrée
+Quoi	Adresse	Compte
+Bureau virtuel	https://vdi.ephec.be	he202289@students.ephec.be
+Jump (RDP)	193.190.65.82:33896	stu26 / Pingouin01
+Proxmox de l'école	https://hyp-01.lab.ephec-ti.be	stu26 / Pingouin01 · realm PVE
+Le nœud qui héberge tes VMs	https://hyp-06.lab.ephec-ti.be	⚠️ 503 actuellement
+  
+Réseau de management · 172.31.80.0/24
+Adresse	Machine	Comment y aller
+172.31.80.26	hyps2601	https://172.31.80.26:8006 · root · PAM
+172.31.80.126	hyps2602	https://172.31.80.126:8006 · root · PAM
+172.31.80.226	pfSense (patte MGM)	https://172.31.80.226 · admin / pfsense
+172.31.80.254	passerelle et DNS de l'école	—
+—	la jump est aussi sur ce réseau	—
+
+Réseau WAN · 172.31.90.0/24
+Adresse	Quoi
+172.31.90.26	pfSense, patte WAN
+172.31.90.26:1194	ton serveur OpenVPN
+172.31.90.254	passerelle vers Internet
+
+Réseau SAN · 10.250.0.0/24 · MTU 9000
+Adresse	Quoi
+10.250.0.26	hyps2601, bridge san
+10.250.0.126	hyps2602, bridge san
+10.250.0.206	portail iSCSI du TrueNAS — à confirmer, la règle est 10.250.0.2 + numéro de l'hyperviseur physique, et vous êtes sur hyp-06
+
+Réseau de migration · 10.250.1.0/24
+Adresse	Quoi
+10.250.1.26	hyps2601, bridge migration
+10.250.1.126	hyps2602, bridge migration
+
+VLAN 260 · 10.26.0.0/24 — les serveurs
+Adresse	Quoi
+10.26.0.10	DC-SRV01, la VM 102
+10.26.0.253	hyps2601, interface vmnets.260, la patte de test du labo 1
+10.26.0.254	passerelle — pfSense OPT2
+10.26.0.50 à .100	ancienne plage DHCP de pfSense, inactive depuis le labo 3
+
+VLAN 261 · 10.26.1.0/24 — les clients
+Adresse	Quoi
+10.26.1.51	le client Windows, VM 104
+10.26.1.254	passerelle — pfSense OPT3

@@ -268,3 +268,71 @@ Nouveaux utilisateurs
 Nouveaux groupes
 
 Nouveaux ordinateurs joints au domaine 
+
+Tas Proxmox
+« On rajoute un SAN. Montrez comment l'installer pour y accéder. »
+
+Bonus : comment migrer une VM sur ce nouveau disque. — janvier 2025
+
+Tu montres : Datacenter → Storage, la ligne SAN1 en iSCSI puis LVM1 par-dessus, colonne Shared à Yes sur les deux. Puis clic droit sur une VM → Migrate.
+
+La phrase clé : l'iSCSI ne donne qu'un bloc brut, LVM le découpe en volumes logiques et écrit ses métadonnées sur la LUN, ce qui permet aux deux nœuds de se mettre d'accord.
+
+Le piège du bonus : retirer le CD/DVD local avant de migrer, sinon ça échoue.
+--------------------
+« Comment un hôte rejoint-il un cluster ? Quelles configurations pour qu'il puisse lancer les VMs du cluster ? »
+
+— janvier 2025
+
+Tu montres : hyps2602 → System → Network pour les bridges identiques, puis Datacenter → Cluster, puis Datacenter → Options → Migration Settings.
+
+La phrase clé : rejoindre le cluster ne suffit pas. Pour lancer les VMs, il faut aussi que le nœud voie le stockage partagé et possède des bridges portant exactement les mêmes noms.
+
+Le piège : Proxmox ne permet ni de renommer ni de supprimer un cluster.
+-------------------
+« Cluster host : il faut quoi, pourquoi ? »
+
+Avec san, vmnets, migration. — janvier 2026, ta session
+
+Tu montres : l'écran System → Network, ligne par ligne. san en 10.250.0.26 avec MTU 9000, migration en 10.250.1.26, vmnets sans IP mais VLAN aware.
+
+La phrase clé : trois réseaux parce que trois trafics différents, qu'on sépare pour qu'ils ne se gênent pas. Le stockage a besoin de débit, la migration de bande passante par à-coups, les VMs de VLAN.
+------------------------------
+« Créez un VLAN. »
+
+Formulé « pour LibreNMS » en janvier 2025.
+
+Tu montres : côté pfSense Interfaces → Assignments → VLANs, puis la sous-interface et sa règle dans Firewall → Rules. Côté Proxmox, le champ VLAN Tag dans VM → Hardware → Network Device.
+
+La phrase clé : un VLAN sans sous-interface routée sur le firewall est un cul-de-sac. Il faut les deux.
+------------------------------------
+Tas Active Directory
+« Changez cette policy. »
+
+— janvier 2026, ta session
+
+C'est là que ton binôme s'est fait avoir : la distinction Computer Configuration contre User Configuration.
+
+Tu montres : Group Policy Management → g26.lab → Default Domain Policy → Edit, puis Computer Configuration → Policies → Windows Settings → Security Settings → Account Policies → Password Policy.
+
+La phrase clé : la politique de mot de passe du domaine est toujours dans Computer Configuration. Jamais User.
+
+Rappel : l'examinateur avait aussi repéré chez vous une GPO qui n'avait rien à faire là. Nettoie avant lundi.
+----------------------------------
+« Migrez le RID Master vers ce nouveau serveur. »
+
+— janvier 2025
+
+Tu montres : ntdsutil → roles → connections → connect to server DC2 → quit → transfer rid master. Vérification par netdom query fsmo.
+
+La phrase clé : le RID Master distribue aux autres DC des plages d'identifiants pré-allouées, ce qui garantit l'unicité des SID.
+-----------------------------------
+« Comment migrer le PDC ? À quoi sert-il ? Que se passe-t-il s'il tombe ? »
+
+— janvier 2025
+
+Tu montres : la même procédure ntdsutil, avec transfer pdc.
+
+La phrase clé : quatre casquettes — référence de temps du domaine, point central de synchronisation des mots de passe, arbitre des verrouillages de compte, et cible d'écriture des GPO.
+
+Ce qui casse s'il tombe : l'heure dérive, et Kerberos refuse toute authentification au-delà de cinq minutes d'écart. C'est exactement le problème d'horloge qu'on a repéré sur ton DC tout à l'heure.
